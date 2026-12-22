@@ -1,0 +1,97 @@
+@use "@/styles/mixins" as mx;
+
+.follow {
+  padding-top: var(--spacing-20);
+}
+
+.profiles {
+  @include mx.hide-scrollbar;
+  display: flex;
+  gap: var(--spacing-20);
+  margin-bottom: var(--spacing-20);
+  padding: var(--spacing-4) var(--spacing-16);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.profile {
+  @include mx.reset-button;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-6);
+  width: var(--size-64);
+}
+
+// RN: 65px avatar with a 1.5px primary ring when selected.
+.avatar {
+  [aria-pressed="true"] > & {
+    border: var(--border-medium) solid var(--color-primary);
+  }
+}
+
+.nickname {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-gray-800);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  letter-spacing: var(--letter-spacing-caption-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.noTexts {
+  padding-top: var(--spacing-40);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  text-align: center;
+}
+
+// Centred in the space between the feed header and the tab bar.
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-16);
+  min-height: calc(
+    100dvh - var(--feed-header-height) - var(--layout-tab-bar-height) - var(
+        --layout-safe-bottom
+      )
+  );
+  text-align: center;
+}
+
+.emptyImage {
+  width: var(--size-50);
+}
+
+.emptyText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.emptyTitle {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+.emptyDescription {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.emptyButton {
+  padding: var(--spacing-10) var(--spacing-16);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-12);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}

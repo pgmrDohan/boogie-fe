@@ -1,0 +1,58 @@
+@use "@/styles/mixins" as mx;
+
+.content {
+  padding-bottom: var(--layout-safe-bottom);
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: var(--spacing-8) var(--spacing-16) 0;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-8);
+  background: var(--color-gray-150);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.list {
+  padding-top: var(--spacing-4);
+}
+
+.item {
+  @include mx.reset-button;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  width: 100%;
+  padding: var(--spacing-16);
+  border-bottom: 1px solid var(--color-gray-150);
+  text-align: left;
+  cursor: pointer;
+}
+
+.itemTitle {
+  @include mx.line-clamp(1);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  letter-spacing: var(--letter-spacing-body-lg);
+}
+
+.itemDate {
+  color: var(--color-slate);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--font-size-caption-sm);
+}
+
+.empty {
+  padding: var(--spacing-40) var(--spacing-16);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}

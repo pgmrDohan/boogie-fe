@@ -1,0 +1,82 @@
+@use "@/styles/mixins" as mx;
+
+.overlay {
+  @include mx.fixed-column;
+  inset-block: 0;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--theme-dim);
+  opacity: 0;
+  transition:
+    opacity var(--motion-base),
+    overlay var(--motion-base) allow-discrete,
+    display var(--motion-base) allow-discrete;
+
+  &[open] {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  width: min(calc(100% - var(--spacing-40) * 2), calc(var(--size-160) * 2));
+  padding: var(--spacing-24) var(--spacing-20) var(--spacing-20);
+  border-radius: var(--radius-16);
+  background: var(--color-white);
+  text-align: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.title {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.message {
+  color: var(--color-gray-700);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.confirm {
+  @include mx.reset-button;
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-32);
+  border-radius: var(--radius-12);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}

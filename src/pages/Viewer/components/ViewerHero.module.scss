@@ -1,0 +1,97 @@
+@use "@/styles/mixins" as mx;
+
+// Fills the cover down to where the panel starts (half the scroller, header
+// included). It is the "collapsed" snap point: snapping it under the header
+// puts the scroller back at the top.
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(
+    50cqh - var(--layout-header-height) - var(--layout-safe-top)
+  );
+  padding: 0 var(--spacing-20) var(--spacing-32);
+  color: var(--color-white);
+  scroll-snap-align: start;
+  scroll-margin-top: calc(var(--layout-header-height) + var(--layout-safe-top));
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero {
+    animation: hero-fade linear both;
+    animation-timeline: scroll();
+    animation-range: 0 var(--viewer-collapse-distance);
+  }
+}
+
+@keyframes hero-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.visibility {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-8);
+  color: var(--color-white-60);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.title {
+  margin-bottom: var(--spacing-24);
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h2);
+  font-weight: var(--font-weight-regular);
+  overflow-wrap: anywhere;
+}
+
+.profile {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  text-align: left;
+}
+
+.profileText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-white-60);
+}
+
+.dateTime {
+  display: flex;
+  align-items: center;
+
+  span + span {
+    margin-left: var(--spacing-8);
+    padding-left: var(--spacing-8);
+    border-left: 1px solid var(--color-white-25);
+  }
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+}

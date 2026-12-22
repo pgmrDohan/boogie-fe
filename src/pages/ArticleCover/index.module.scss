@@ -1,0 +1,296 @@
+@use "@/styles/mixins" as mx;
+
+.publish {
+  @include mx.reset-button;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--color-gray-400);
+    cursor: default;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-60) var(--spacing-16)
+    calc(var(--spacing-32) + var(--layout-safe-bottom));
+}
+
+// Cover preview. Title placement comes from data-x / data-y (cover x_pos /
+// y_pos) through flex alignment.
+.preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 70%;
+  aspect-ratio: 3 / 4;
+  padding: var(--spacing-32);
+  border-radius: var(--radius-16);
+  overflow: hidden;
+  background: var(--cover-color);
+
+  &[data-x="LEFT"] {
+    align-items: flex-start;
+  }
+  &[data-x="RIGHT"] {
+    align-items: flex-end;
+  }
+  &[data-y="UP"] {
+    justify-content: flex-start;
+  }
+  &[data-y="MIDDLE"] {
+    justify-content: center;
+  }
+}
+
+.background {
+  @include mx.reset-button;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+
+  &:is(div) {
+    cursor: default;
+  }
+}
+
+// Image filters (saved cover.filter values).
+.background[data-filter],
+.filterThumbnail[data-filter] {
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.background[data-filter="light"]::after,
+.filterThumbnail[data-filter="light"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-white-25);
+}
+
+.background[data-filter="blur"] img,
+.filterThumbnail[data-filter="blur"] img {
+  filter: blur(var(--spacing-4));
+}
+
+.background[data-filter="blackwhite"] img,
+.filterThumbnail[data-filter="blackwhite"] img {
+  filter: grayscale(1);
+}
+
+.coverTitle {
+  @include mx.reset-button;
+  @include mx.line-clamp(2);
+  position: relative;
+  z-index: 1;
+  color: var(--title-color);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-h3);
+  font-weight: var(--font-weight-bold);
+  word-break: keep-all;
+  text-align: left;
+  cursor: pointer;
+}
+
+// Font choices (saved cover["text-family"] values).
+.coverTitle[data-font="YESMyoungjo-Regular"],
+.fontItem[data-font="YESMyoungjo-Regular"] {
+  font-family: var(--font-family-myeongjo);
+}
+
+.coverTitle[data-font="GangwonEduAllBold"],
+.fontItem[data-font="GangwonEduAllBold"] {
+  font-family: var(--font-family-handwriting);
+}
+
+.coverTypes {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-32);
+}
+
+.coverType {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-12);
+  height: calc(var(--size-48) + var(--spacing-20));
+}
+
+.indicator {
+  width: var(--size-12);
+  height: var(--spacing-8);
+  color: var(--color-gray-900);
+}
+
+.coverTypeButton {
+  @include mx.reset-button;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size-44);
+  height: var(--size-44);
+  border-radius: var(--radius-12);
+  overflow: hidden;
+  background: var(--cover-color);
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    width: var(--size-48);
+    height: var(--size-48);
+    border: var(--border-thick) solid var(--color-gray-100);
+    box-shadow: var(--shadow-floating);
+  }
+}
+
+.imageTypeButton {
+  background: var(--color-black-30);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.cameraIcon {
+  position: relative;
+  width: var(--size-20);
+  height: var(--size-20);
+  color: var(--color-white);
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-16);
+}
+
+.filter {
+  @include mx.reset-button;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: var(--size-72);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.filterThumbnail {
+  position: relative;
+  width: var(--size-72);
+  height: var(--size-72);
+  border-radius: var(--radius-4);
+}
+
+.filterSelected {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: var(--color-black-30);
+  color: var(--color-white);
+
+  svg {
+    width: var(--size-20);
+    height: var(--size-14);
+  }
+}
+
+.hint {
+  display: flex;
+  align-items: flex-end;
+  padding-top: var(--spacing-48);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.pointerIcon {
+  width: var(--size-24);
+  height: var(--size-24);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--spacing-16);
+
+  li + li {
+    margin-top: var(--spacing-8);
+    padding-top: var(--spacing-8);
+    border-top: 1px solid var(--color-gray-150);
+  }
+}
+
+.menuItem {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fontItem {
+  font-family: var(--font-family-primary);
+}
+
+.checkIcon {
+  width: var(--size-20);
+  height: var(--size-14);
+  color: var(--color-primary);
+}
+
+.alignGrid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--size-44));
+  justify-content: center;
+  gap: var(--spacing-6);
+  padding: 0 var(--spacing-16);
+}
+
+.alignCell {
+  @include mx.reset-button;
+  width: var(--size-44);
+  height: var(--size-44);
+  border-radius: var(--radius-8);
+  background: var(--color-gray-150);
+  cursor: pointer;
+
+  &[aria-checked="true"] {
+    background: var(--color-slate);
+  }
+}

@@ -1,0 +1,36 @@
+@use "@/styles/mixins" as mx;
+
+.toggle {
+  @include mx.reset-button;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--size-50);
+  height: var(--size-30);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-300);
+  transition: background var(--motion-base) var(--motion-ease);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: var(--spacing-2);
+    left: var(--spacing-2);
+    width: var(--size-26);
+    height: var(--size-26);
+    border-radius: var(--radius-full);
+    background: var(--color-white);
+    transition: translate var(--motion-base) var(--motion-ease);
+  }
+
+  &[aria-checked="true"] {
+    background: var(--color-primary);
+
+    &::after {
+      translate: var(--size-20) 0;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}

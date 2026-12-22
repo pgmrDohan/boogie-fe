@@ -1,0 +1,239 @@
+@use "@/styles/mixins" as mx;
+
+.sheet {
+  padding: 0 var(--spacing-16);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: var(--spacing-16);
+}
+
+.title {
+  grid-column: 2;
+  color: var(--color-gray-1000);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.close {
+  @include mx.reset-button;
+  display: grid;
+  justify-self: end;
+  color: var(--color-gray-900);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.arrow {
+  @include mx.reset-button;
+  display: grid;
+  color: var(--color-gray-400);
+
+  svg {
+    width: var(--size-20);
+    height: var(--size-20);
+  }
+}
+
+.viewToggle {
+  @include mx.reset-button;
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-32);
+}
+
+.headline {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-8);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-medium);
+}
+
+.value {
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-12);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.hintIcon {
+  width: var(--size-16);
+  height: var(--size-16);
+  color: var(--color-gray-300);
+}
+
+.handwriting {
+  width: var(--size-56);
+  height: var(--size-56);
+}
+
+.fire {
+  width: var(--size-50);
+  height: var(--size-50);
+}
+
+.goalLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin: var(--spacing-12) 0 var(--spacing-40);
+  padding: var(--spacing-8);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-4);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+
+  svg {
+    width: var(--size-12);
+    height: var(--size-12);
+    color: var(--color-gray-900);
+  }
+}
+
+.chart {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: var(--spacing-16);
+  list-style: none;
+
+  // Block and label widths of the week view.
+  --block-width: var(--size-56);
+  --label-width: var(--size-56);
+}
+
+.summary + .chart {
+  margin-top: var(--spacing-24);
+}
+
+.monthly {
+  padding-inline: 0;
+  --block-width: var(--size-20);
+  --label-width: var(--size-30);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.columnLabel {
+  width: var(--label-width);
+  margin-top: var(--spacing-8);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+// One stack of post blocks per column, bottom-aligned. Every block has the
+// same height, sized so the busiest column fits.
+.blocks {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  height: calc(var(--size-160) + var(--size-32));
+}
+
+.block {
+  display: block;
+  width: var(--block-width);
+  height: min(
+    calc(
+      (
+          var(--size-160) + var(--size-40) - var(--spacing-6) *
+            (var(--max-count) - 1)
+        ) /
+        var(--max-count)
+    ),
+    var(--size-30)
+  );
+  border-radius: var(--radius-8);
+  // The whole stack reads as one gradient; each block shows its slice.
+  background: linear-gradient(
+    color-mix(
+      in srgb,
+      var(--color-primary-800) var(--from),
+      var(--color-primary-900)
+    ),
+    color-mix(
+      in srgb,
+      var(--color-primary-800) var(--to),
+      var(--color-primary-900)
+    )
+  );
+}
+
+.gauge {
+  position: relative;
+  width: var(--spacing-10);
+  height: calc(var(--size-120) + var(--size-30));
+  margin-inline: var(--spacing-10);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--fill);
+    border-radius: inherit;
+    background: linear-gradient(
+      var(--color-primary-900),
+      var(--color-primary-800)
+    );
+  }
+}

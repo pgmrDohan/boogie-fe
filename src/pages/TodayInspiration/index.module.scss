@@ -1,0 +1,59 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 0 var(--spacing-16)
+    calc(var(--spacing-40) + var(--layout-safe-bottom));
+  background: var(--color-white);
+
+  // RN: 220-high LinearGradient at 40% opacity, from the tint to white.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--size-160) + var(--spacing-60));
+    background: linear-gradient(
+      to bottom,
+      var(--tint, var(--color-white)),
+      var(--color-white)
+    );
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  // Above the tint. The header is sticky, so it is positioned already.
+  > :not(.header) {
+    position: relative;
+  }
+}
+
+// See-through so the tint shows behind the back button; spans the page's
+// side padding.
+.header {
+  margin-inline: calc(var(--spacing-16) * -1);
+}
+
+.page[data-tint="inspiration-0"] {
+  --tint: var(--color-inspiration-sand);
+}
+
+.page[data-tint="inspiration-1"] {
+  --tint: var(--color-inspiration-violet);
+}
+
+.page[data-tint="inspiration-2"] {
+  --tint: var(--color-inspiration-sky);
+}
+
+.page[data-tint="daily"] {
+  --tint: var(--color-mood-daily);
+}
+
+.page[data-tint="creative"] {
+  --tint: var(--color-mood-creative);
+}
+
+.page[data-tint="deep"] {
+  --tint: var(--color-mood-deep);
+}

@@ -1,0 +1,31 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding-top: var(--layout-safe-top);
+  padding-bottom: max(var(--layout-safe-bottom), var(--spacing-20));
+  background: var(--color-white);
+}
+
+.progress {
+  display: flex;
+  gap: var(--spacing-4);
+  padding: var(--spacing-20) var(--spacing-16) var(--spacing-60);
+}
+
+.bar,
+.activeBar {
+  flex: 1;
+  height: var(--spacing-4);
+  border-radius: var(--radius-4);
+  background: var(--color-gray-150);
+}
+
+.activeBar {
+  background: var(--color-primary);
+}
+
+.pager {
+  flex: 1;
+  min-height: 0;
+}

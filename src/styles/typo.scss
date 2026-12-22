@@ -1,0 +1,121 @@
+@use "sass:map";
+
+$font-family-primary:
+  Pretendard,
+  -apple-system,
+  BlinkMacSystemFont,
+  system-ui,
+  sans-serif;
+$font-family-myeongjo: "YESMyoungjo-Regular", serif;
+$font-family-handwriting: "GangwonEduAllBold", cursive;
+
+// Sizes and line heights follow the RN design (px / 10 = rem).
+$typography: (
+  "display": (
+    size: 3rem,
+    line-height: 4.2rem,
+    letter-spacing: -0.03rem,
+  ),
+  "h1": (
+    size: 2.8rem,
+    line-height: 4.2rem,
+    letter-spacing: -0.024rem,
+  ),
+  "h2": (
+    size: 2.4rem,
+    line-height: 3.36rem,
+    letter-spacing: -0.024rem,
+  ),
+  "h3": (
+    size: 2.2rem,
+    line-height: 3.4rem,
+    letter-spacing: -0.02rem,
+  ),
+  "h4": (
+    size: 2rem,
+    line-height: 2.8rem,
+    letter-spacing: -0.02rem,
+  ),
+  "h5": (
+    size: 1.8rem,
+    line-height: 2.6rem,
+    letter-spacing: -0.018rem,
+  ),
+  "body-lg": (
+    size: 1.6rem,
+    line-height: 2.4rem,
+    letter-spacing: -0.016rem,
+  ),
+  "body": (
+    size: 1.5rem,
+    line-height: 2.24rem,
+    letter-spacing: -0.015rem,
+  ),
+  "body-sm": (
+    size: 1.4rem,
+    line-height: 2.1rem,
+    letter-spacing: -0.014rem,
+  ),
+  "caption": (
+    size: 1.3rem,
+    line-height: 1.95rem,
+    letter-spacing: -0.013rem,
+  ),
+  "caption-sm": (
+    size: 1.2rem,
+    line-height: 1.8rem,
+    letter-spacing: -0.012rem,
+  ),
+  "tiny": (
+    size: 1.1rem,
+    line-height: 1.6rem,
+    letter-spacing: 0,
+  ),
+  "micro": (
+    size: 1rem,
+    line-height: 1.4rem,
+    letter-spacing: 0,
+  ),
+);
+
+$font-weights: (
+  "light": 300,
+  "regular": 400,
+  "medium": 500,
+  "semibold": 600,
+  "bold": 700,
+);
+
+html {
+  font-size: 62.5%;
+}
+
+:root {
+  --font-family-primary: #{$font-family-primary};
+  --font-family-myeongjo: #{$font-family-myeongjo};
+  --font-family-handwriting: #{$font-family-handwriting};
+
+  @each $type, $styles in $typography {
+    --font-size-#{$type}: #{map.get($styles, size)};
+    --line-height-#{$type}: #{map.get($styles, line-height)};
+    --letter-spacing-#{$type}: #{map.get($styles, letter-spacing)};
+  }
+
+  @each $name, $weight in $font-weights {
+    --font-weight-#{$name}: #{$weight};
+  }
+}
+
+@each $type, $styles in $typography {
+  .typo-#{$type} {
+    font-size: map.get($styles, size);
+    line-height: map.get($styles, line-height);
+    letter-spacing: map.get($styles, letter-spacing);
+  }
+}
+
+@each $name, $weight in $font-weights {
+  .fw-#{$name} {
+    font-weight: $weight;
+  }
+}

@@ -1,0 +1,121 @@
+.attachments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  margin-bottom: var(--spacing-24);
+}
+
+.from {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: var(--size-32);
+  padding-right: var(--spacing-12);
+  overflow: hidden;
+  color: var(--color-primary-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.fromBadge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-100);
+}
+
+.mailIcon {
+  width: var(--size-18);
+  height: var(--size-12);
+  fill: currentColor;
+}
+
+.fromTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-height: var(--size-32);
+  padding: var(--spacing-8) var(--spacing-12) var(--spacing-8) 0;
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-semibold);
+}
+
+.placeIcon {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.placeName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content {
+  display: flex;
+  min-height: var(--size-72);
+  overflow: hidden;
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-8);
+}
+
+.thumbnail {
+  --cover-fallback: var(--color-gray-150);
+  flex-shrink: 0;
+  width: var(--size-72);
+}
+
+.contentInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-4);
+  min-width: 0;
+  padding: var(--spacing-10) var(--spacing-12);
+}
+
+.contentTitle {
+  overflow: hidden;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contentMeta {
+  display: flex;
+  align-items: center;
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span + span {
+    margin-left: var(--spacing-6);
+    padding-left: var(--spacing-6);
+    border-left: 1px solid var(--color-gray-600);
+  }
+}

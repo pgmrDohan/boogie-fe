@@ -1,0 +1,60 @@
+@use "@/styles/mixins" as mx;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: calc(var(--layout-header-height) + var(--layout-safe-top));
+  padding: var(--layout-safe-top) var(--spacing-16) 0;
+  background: var(--theme-background);
+  color: var(--color-gray-900);
+}
+
+.bordered {
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.dark {
+  background: var(--color-black);
+  color: var(--color-gray-100);
+}
+
+// Declared after .bordered and .dark so it wins over both.
+.transparent {
+  border-bottom: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.right {
+  // Third column even when there is no title, so the groups sit at both ends.
+  grid-column: 3;
+  justify-content: flex-end;
+}
+
+.title {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.iconButton {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}

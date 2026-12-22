@@ -1,0 +1,14 @@
+// The caller sizes the box. Set --cover-fallback (not background) to change the
+// neutral block, so the cover color still wins.
+.cover {
+  display: block;
+  overflow: hidden;
+  background: var(--cover-color, var(--cover-fallback, var(--color-gray-200)));
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

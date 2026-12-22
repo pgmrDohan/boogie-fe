@@ -1,0 +1,205 @@
+.report {
+  min-height: 100%;
+}
+
+// Warm wash behind a report that has been sent.
+.ready {
+  background: linear-gradient(var(--color-primary-100), var(--color-white) 50%);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--spacing-60);
+  text-align: center;
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--size-120);
+  margin-bottom: var(--spacing-20);
+}
+
+.badgeIcon {
+  position: relative;
+  z-index: 1;
+  width: var(--size-80);
+  height: var(--size-80);
+}
+
+.shadow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: var(--size-120);
+  height: var(--size-36);
+  object-fit: contain;
+}
+
+.notice {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-semibold);
+  white-space: pre-line;
+}
+
+.remaining {
+  color: var(--color-primary);
+}
+
+.description {
+  margin-top: var(--spacing-8);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.progress {
+  width: 80%;
+  margin-top: var(--spacing-40);
+}
+
+.bar {
+  display: block;
+  height: var(--spacing-8);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+
+  &::before {
+    content: "";
+    display: block;
+    width: var(--progress);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+      to right,
+      var(--color-primary-800),
+      var(--color-primary-900)
+    );
+  }
+}
+
+.count {
+  margin-top: var(--spacing-12);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  text-align: right;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-44);
+  margin-top: var(--spacing-12);
+  padding-inline: var(--spacing-24) var(--spacing-16);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+
+  svg {
+    width: var(--size-20);
+    height: var(--size-20);
+  }
+}
+
+.lower {
+  padding-inline: var(--spacing-16);
+}
+
+.teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: var(--spacing-12);
+}
+
+// Speech bubble with a tail pointing at the character below.
+.bubble {
+  position: relative;
+  padding: var(--spacing-6) var(--spacing-10);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+  font-weight: var(--font-weight-medium);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    border-top: var(--spacing-10) solid var(--color-gray-150);
+    border-left: var(--spacing-14) solid transparent;
+  }
+}
+
+.fire {
+  width: var(--size-72);
+  height: var(--size-72);
+  margin-top: var(--spacing-10);
+  fill: var(--color-gray-150);
+}
+
+// Card that overlaps the character's feet.
+.history {
+  position: relative;
+  margin: calc(var(--spacing-14) * -1) 0 var(--spacing-20);
+  padding: var(--spacing-20) var(--spacing-16);
+  border-radius: var(--radius-20);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card-warm);
+}
+
+.historyTitle {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-12);
+  list-style: none;
+}
+
+.historyItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.historyIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--size-40);
+  height: var(--size-40);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-100);
+
+  svg {
+    width: var(--size-28);
+    height: var(--size-28);
+  }
+}

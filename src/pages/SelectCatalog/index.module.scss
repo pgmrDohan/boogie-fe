@@ -1,0 +1,108 @@
+@use "@/styles/mixins" as mx;
+
+.content {
+  padding-bottom: var(--layout-safe-bottom);
+}
+
+.create {
+  text-align: start;
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-20);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.plusIcon {
+  width: var(--size-20);
+  height: var(--size-20);
+}
+
+.catalog {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  width: 100%;
+  padding: var(--spacing-12) var(--spacing-20);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  text-align: left;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.catalogTitle {
+  color: var(--color-gray-900);
+  font-weight: var(--font-weight-regular);
+
+  [aria-current] > & {
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.catalogCount {
+  color: var(--color-gray-400);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-16) 0;
+}
+
+.inputCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-8);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-gray-800);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  letter-spacing: var(--letter-spacing-h5);
+
+  &::placeholder {
+    color: var(--color-gray-400);
+  }
+}
+
+.clear {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.count {
+  padding: 0 var(--spacing-8);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+  text-align: right;
+}

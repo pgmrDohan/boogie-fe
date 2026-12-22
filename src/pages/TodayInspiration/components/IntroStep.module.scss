@@ -1,0 +1,18 @@
+.step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: calc(var(--spacing-60) + var(--spacing-24));
+}
+
+.imageWrap {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+// RN: 177 × 223
+.image {
+  width: calc(var(--size-160) + var(--spacing-16));
+  aspect-ratio: 177 / 223;
+}

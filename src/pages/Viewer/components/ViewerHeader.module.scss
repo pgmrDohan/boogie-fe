@@ -1,0 +1,63 @@
+@use "@/styles/mixins" as mx;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: var(--size-24) 1fr var(--size-24);
+  align-items: center;
+  gap: var(--spacing-8);
+  height: calc(var(--layout-header-height) + var(--layout-safe-top));
+  padding: var(--layout-safe-top) var(--spacing-16) 0;
+  background: transparent;
+  color: var(--color-white);
+}
+
+// Collapsed (cover visible): transparent with white content. Expanded
+// (panel under the header): white with dark content. The animation runs over
+// the same scroll distance the panel travels (--viewer-collapse-distance,
+// set on the scroller in ../index.module.scss).
+@supports (animation-timeline: scroll()) {
+  .header {
+    animation: header-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0 var(--viewer-collapse-distance);
+  }
+}
+
+// Without scroll-driven animations the header stays readable over both.
+@supports not (animation-timeline: scroll()) {
+  .header {
+    background: var(--color-white);
+    color: var(--color-gray-900);
+  }
+}
+
+@keyframes header-solid {
+  to {
+    background: var(--color-white);
+    color: var(--color-gray-900);
+  }
+}
+
+.title {
+  overflow: hidden;
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iconButton {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}

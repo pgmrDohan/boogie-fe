@@ -1,0 +1,29 @@
+@use "@/styles/mixins" as mx;
+
+.header {
+  display: grid;
+  grid-template-columns: var(--size-24) 1fr var(--size-24);
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-16) var(--spacing-16);
+}
+
+.title {
+  color: var(--color-gray-1000);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.close {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  color: var(--color-gray-900);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}

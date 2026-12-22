@@ -1,0 +1,56 @@
+@use "@/styles/mixins" as mx;
+
+// The screen above the (dark) tab bar.
+.flip {
+  height: calc(
+    100dvh - var(--layout-tab-bar-height) - var(--layout-safe-bottom)
+  );
+  background: var(--color-black);
+}
+
+// One card per screen. The browser does the paging: vertical scroll-snap, and
+// `scroll-snap-stop` so a fling never skips a card.
+.feed {
+  @include mx.hide-scrollbar;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+}
+
+// Cards out of view skip rendering; their height is fixed, so the scroll
+// extent does not change.
+.slot {
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  content-visibility: auto;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+  padding-block: var(--spacing-20);
+  scroll-snap-align: end;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.spinner {
+  width: var(--size-24);
+  height: var(--size-24);
+  border: var(--border-medium) solid var(--color-white-25);
+  border-top-color: var(--color-white);
+  border-radius: var(--radius-full);
+  animation: spin calc(var(--motion-slow) * 3) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}

@@ -1,0 +1,114 @@
+@use "@/styles/mixins" as mx;
+
+// The comment sheet is as tall as the shared sheet allows (its max-height
+// caps `height: 100%`) and lays its parts out in a column so the composer sits
+// at the bottom even when there are few comments. `dialog.sheet` outranks the
+// shared sheet class; the composer carries the safe-area padding instead.
+dialog.sheet {
+  height: 100%;
+  padding-bottom: 0;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // The list grows to fill the sheet; nothing shrinks (the sheet scrolls).
+  > * {
+    flex-shrink: 0;
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  padding-top: var(--spacing-4);
+  background: var(--color-white);
+}
+
+.threads {
+  flex-grow: 1;
+}
+
+.thread {
+  border-bottom: 1px solid var(--color-gray-150);
+}
+
+.empty {
+  display: grid;
+  flex-grow: 1;
+  place-items: center;
+  padding-block: var(--spacing-48);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-height: var(--size-48);
+  padding: var(--spacing-6) var(--spacing-20)
+    calc(var(--spacing-6) + var(--layout-safe-bottom));
+  border-top: 1px solid var(--color-gray-150);
+  background: var(--color-white);
+}
+
+.inputRow {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.mention {
+  flex-shrink: 0;
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  max-height: var(--size-80);
+  border: 0;
+  padding: 0;
+  resize: none;
+  field-sizing: content;
+  background: transparent;
+  color: var(--color-gray-900);
+  caret-color: var(--color-primary);
+  font: inherit;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+
+  &::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.send {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+
+  &:disabled {
+    color: var(--color-gray-400);
+  }
+
+  svg {
+    width: var(--size-20);
+    height: var(--size-20);
+  }
+}

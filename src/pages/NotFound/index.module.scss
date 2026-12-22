@@ -1,0 +1,18 @@
+.container {
+  display: grid;
+  place-content: center;
+  gap: var(--spacing-16);
+  min-height: 100dvh;
+  text-align: center;
+}
+
+.title {
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}

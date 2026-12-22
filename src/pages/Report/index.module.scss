@@ -1,0 +1,216 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--spacing-48) + var(--layout-safe-bottom));
+  background: var(--color-white);
+}
+
+.status {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+.notReady {
+  padding: var(--spacing-60) var(--spacing-32);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-body-lg);
+  text-align: center;
+  white-space: pre-line;
+}
+
+// The shared sticky header starts transparent over the background waves and
+// fills in as the page scrolls (RN interpolated scrollY 60 → 110).
+.header {
+  box-shadow: var(--shadow-card-warm);
+
+  @supports (animation-timeline: scroll()) {
+    animation: headerFill linear both;
+    animation-timeline: scroll(root);
+    animation-range: var(--spacing-60)
+      calc(var(--spacing-60) + var(--spacing-48));
+  }
+}
+
+@keyframes headerFill {
+  from {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  to {
+    background-color: var(--theme-background);
+    box-shadow: var(--shadow-card-warm);
+  }
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-32);
+  margin-block: var(--spacing-60);
+  padding-inline: var(--spacing-16);
+}
+
+// Speech bubble with a tail; drop-shadow outlines both.
+.bubble {
+  position: relative;
+  padding: var(--spacing-8) var(--spacing-14);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  filter: drop-shadow(var(--shadow-card-warm));
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-body-lg);
+  text-align: center;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    width: var(--size-16);
+    height: var(--size-12);
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+}
+
+.character {
+  width: var(--size-160);
+  height: var(--size-160);
+  filter: drop-shadow(var(--shadow-floating));
+}
+
+.characterTag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.rank {
+  padding: var(--spacing-2) var(--spacing-8);
+  border-radius: var(--radius-full);
+  background: var(--color-report-rank);
+  color: var(--color-white);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-body-sm);
+}
+
+.characterName {
+  color: var(--color-gray-800);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-body-lg);
+}
+
+.cards {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.card {
+  margin-inline: var(--spacing-16);
+  padding: var(--spacing-20) var(--spacing-16);
+  border-radius: var(--radius-16);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card-warm);
+}
+
+.cardTitle {
+  margin-bottom: var(--spacing-16);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+}
+
+.chip {
+  padding: var(--spacing-10) var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--color-report-chip);
+  color: var(--color-report-chip-text);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-tiny);
+  font-weight: var(--font-weight-medium);
+}
+
+.insight {
+  color: var(--color-gray-800);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-h4);
+  letter-spacing: var(--letter-spacing-body-lg);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.profileInsight {
+  margin-top: var(--spacing-16);
+}
+
+.honor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.crown {
+  width: var(--size-30);
+}
+
+// Positioned so it paints over the cover, which tucks up under it.
+.honorTag {
+  position: relative;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-100);
+  color: var(--color-primary);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-caption-sm);
+}
+
+.honorCover {
+  --cover-fallback: var(--color-gray-150);
+  width: var(--size-160);
+  aspect-ratio: 3 / 4;
+  margin-block: calc(var(--spacing-12) * -1) var(--spacing-12);
+  border-radius: var(--radius-8);
+}
+
+.sentences {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.sentence {
+  color: var(--color-gray-800);
+  font-family: var(--font-family-myeongjo);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-h4);
+  letter-spacing: var(--letter-spacing-body-lg);
+  text-align: center;
+}

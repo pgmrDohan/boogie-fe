@@ -1,0 +1,20 @@
+@use "@/styles/mixins" as mx;
+
+.pager {
+  @include mx.hide-scrollbar;
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.locked {
+  overflow-x: hidden;
+}
+
+.page {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}

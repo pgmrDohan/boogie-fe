@@ -1,0 +1,108 @@
+@use "@/styles/mixins" as mx;
+
+.card {
+  @include mx.reset-button;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+}
+
+.thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-12);
+  background: var(--color-gray-150);
+
+  // Dim layer so the white check circle stays visible on light images.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--color-black-30);
+  }
+}
+
+// Transparent when the image fails, so the card's own background shows.
+.image {
+  --cover-fallback: transparent;
+  position: absolute;
+  inset: 0;
+}
+
+.emptyImage {
+  width: var(--size-80);
+  height: var(--size-80);
+  object-fit: contain;
+  opacity: 0.5;
+}
+
+.badge {
+  position: absolute;
+  top: var(--spacing-10);
+  left: var(--spacing-10);
+  z-index: 2;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-full);
+  background: var(--color-black-70);
+  color: var(--color-white);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.check {
+  position: absolute;
+  top: var(--spacing-10);
+  right: var(--spacing-10);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--size-20);
+  height: var(--size-20);
+  border: var(--border-medium) solid var(--color-white);
+  border-radius: var(--radius-full);
+
+  [aria-pressed="true"] & {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+
+    &::after {
+      content: "";
+      width: var(--spacing-8);
+      height: var(--spacing-8);
+      border-radius: var(--radius-full);
+      background: var(--color-white);
+    }
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-6);
+  padding-inline: var(--spacing-4);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+.date {
+  font-weight: var(--font-weight-medium);
+}
+
+.exposure {
+  font-weight: var(--font-weight-regular);
+}

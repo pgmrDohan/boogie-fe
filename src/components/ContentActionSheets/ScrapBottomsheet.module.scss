@@ -1,0 +1,67 @@
+@use "@/styles/mixins" as mx;
+
+.body {
+  padding-inline: var(--spacing-16);
+}
+
+.addButton {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin: var(--spacing-12) var(--spacing-16);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.addIcon {
+  width: var(--size-20);
+  height: var(--size-20);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding-bottom: var(--spacing-16);
+}
+
+.item {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 100%;
+  text-align: left;
+}
+
+.cover {
+  --cover-fallback: var(--color-gray-150);
+  flex-shrink: 0;
+  width: var(--size-56);
+  height: var(--size-56);
+  border-radius: var(--radius-8);
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.name {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.count {
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}

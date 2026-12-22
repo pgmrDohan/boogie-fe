@@ -1,0 +1,65 @@
+@use "@/styles/mixins" as mx;
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  margin-top: var(--spacing-24);
+}
+
+.label {
+  color: var(--color-primary);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.inputBox {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-12);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-8);
+  background: var(--color-white);
+
+  &:focus-within {
+    border-color: var(--color-gray-400);
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  letter-spacing: var(--letter-spacing-h5);
+  outline: none;
+}
+
+.clear {
+  @include mx.reset-button;
+  display: grid;
+  color: var(--color-gray-200);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.count {
+  align-self: flex-end;
+  padding-inline: var(--spacing-8);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+}

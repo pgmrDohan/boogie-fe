@@ -1,0 +1,24 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(var(--layout-safe-top) + var(--spacing-20)) var(--spacing-16)
+    var(--spacing-24);
+  background: var(--color-black);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-4);
+  background: var(--color-white-20);
+  color: var(--color-gray-300);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  font-weight: var(--font-weight-medium);
+}
+
+.ad {
+  flex: 1;
+  margin-top: var(--spacing-16);
+}

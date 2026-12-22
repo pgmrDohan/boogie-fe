@@ -1,0 +1,121 @@
+@use "@/styles/mixins" as mx;
+
+// Sticks to the bottom of the visual viewport; the viewport meta resizes the
+// content for the on-screen keyboard, so it sits right above it.
+.toolbar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-floating);
+  background: var(--color-white);
+}
+
+.collapsed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-10) var(--spacing-20)
+    calc(var(--spacing-10) + var(--layout-safe-bottom)) var(--spacing-40);
+}
+
+.attachment {
+  display: grid;
+  place-items: center;
+  width: var(--size-36);
+  height: var(--size-36);
+  color: var(--color-gray-900);
+}
+
+.attachmentIcon {
+  width: var(--size-36);
+  height: var(--size-36);
+}
+
+.boxPlusIcon {
+  width: var(--size-26);
+  height: var(--size-26);
+}
+
+// Every row, the first (photo, format, quote) and the second-depth ones that
+// replace each other above it, has the first row's height: 28px icons plus
+// 10px above and below. Buttons fill the row's height and carry the spacing
+// between them as padding, so each one is pressable across its whole cell.
+.row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: var(--size-48);
+  padding-inline: var(--spacing-10);
+  border-top: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+}
+
+.subRow {
+  background: var(--color-gray-100);
+}
+
+.group {
+  display: flex;
+  align-items: stretch;
+}
+
+%cell {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--spacing-10);
+  cursor: pointer;
+}
+
+.iconButton {
+  @extend %cell;
+  color: var(--color-gray-700);
+
+  &[aria-pressed="true"] {
+    color: var(--color-primary);
+  }
+}
+
+.alphabet {
+  color: var(--color-gray-900);
+}
+
+.icon {
+  width: var(--size-28);
+  height: var(--size-28);
+}
+
+.keyboardIcon {
+  width: var(--size-28);
+  height: var(--size-28);
+  color: var(--color-gray-900);
+}
+
+.backIcon {
+  width: var(--size-20);
+  height: var(--size-20);
+}
+
+.markIcon {
+  height: var(--size-14);
+  width: auto;
+}
+
+.textButton {
+  @extend %cell;
+  color: var(--color-gray-700);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+
+  &[aria-pressed="true"] {
+    color: var(--color-primary);
+  }
+}
+
+.tempSave {
+  @extend %cell;
+  color: var(--color-gray-600);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}

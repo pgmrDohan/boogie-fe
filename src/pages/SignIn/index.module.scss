@@ -1,0 +1,130 @@
+@use "@/styles/mixins" as mx;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100dvh;
+  padding-top: var(--layout-safe-top);
+  padding-bottom: max(var(--layout-safe-bottom), var(--spacing-20));
+  background: var(--color-white);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding: calc(var(--spacing-60) + var(--spacing-24)) var(--spacing-16) 0;
+}
+
+.logo {
+  height: calc(var(--size-56) + var(--spacing-6));
+  width: auto;
+}
+
+.title {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-60) + var(--spacing-8));
+  padding-inline: var(--spacing-16);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+}
+
+// The speech bubble: the SVG shape and the label share one grid cell.
+.bubble {
+  display: grid;
+  align-self: center;
+}
+
+.bubbleShape,
+.bubbleText {
+  grid-area: 1 / 1;
+}
+
+.bubbleShape {
+  width: calc(var(--size-160) + var(--spacing-10));
+  height: auto;
+  fill: var(--color-white);
+}
+
+.bubbleText {
+  place-self: center;
+  // Centre on the bubble body rather than the whole shape (tail + shadow).
+  margin-bottom: var(--spacing-12);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.kakao,
+.apple {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-6);
+  height: var(--size-48);
+  padding: var(--spacing-10);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.kakao {
+  background: var(--color-kakao);
+  color: var(--color-kakao-text);
+}
+
+.apple {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.icon {
+  width: var(--size-18);
+  height: var(--size-18);
+}
+
+.google {
+  display: flex;
+  justify-content: center;
+  min-height: var(--size-40);
+}
+
+.agreement {
+  color: var(--color-neutral-400);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  text-align: center;
+}
+
+.underline {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+}

@@ -1,0 +1,104 @@
+@use "@/styles/mixins" as mx;
+
+// Layout (replaces the RN pan gesture + reanimated panel):
+//
+//   .viewer      grid: [scroller 1fr] [action bar auto], one screen tall
+//   .cover       fills .viewer behind everything and never moves
+//   .scroller    the only scroll container, transparent, y-mandatory snap
+//     header     sticky; scroll-driven from transparent to white
+//     hero       title block over the cover, snap point "collapsed"
+//     .panel     white article sheet, snap point "expanded" (under the
+//                header); taller than the screen, so inside it the reader
+//                scrolls freely
+//
+// Snapping between the two points gives the RN behavior (release halfway and
+// it settles open or closed) with no JS. The hero fade, header color and
+// panel corner radius follow the same scroll distance with scroll-driven
+// animations (`animation-timeline: scroll()`).
+.viewer {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.cover {
+  --cover-fallback: var(--color-gray-800);
+  position: absolute;
+  inset: 0;
+
+  // A flat 20% black overlay under a black-30 → black-70 gradient over the top
+  // 30%, both as one background stack.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--color-black-30), var(--color-black-70) 30%),
+      var(--color-black-20);
+  }
+}
+
+.scroller {
+  // Collapse distance: from the top until the panel (which starts half way
+  // down) reaches the header. Read by the header, hero and panel animations;
+  // cqh resolves against this scroller.
+  --viewer-collapse-distance: calc(
+    50cqh - var(--layout-header-height) - var(--layout-safe-top)
+  );
+
+  position: relative;
+  container-type: size;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  @include mx.hide-scrollbar;
+}
+
+.panel {
+  position: relative;
+  min-height: calc(
+    100cqh - var(--layout-header-height) - var(--layout-safe-top)
+  );
+  padding: var(--spacing-20) var(--spacing-24);
+  border-radius: var(--radius-20) var(--radius-20) 0 0;
+  background: var(--color-white);
+  scroll-snap-align: start;
+  scroll-margin-top: calc(var(--layout-header-height) + var(--layout-safe-top));
+}
+
+@supports (animation-timeline: scroll()) {
+  .panel {
+    animation: panel-square linear both;
+    animation-timeline: scroll();
+    animation-range: 0 var(--viewer-collapse-distance);
+  }
+}
+
+@keyframes panel-square {
+  to {
+    border-radius: 0;
+  }
+}
+
+.article {
+  margin-top: var(--spacing-8);
+}
+
+.status {
+  margin-top: var(--spacing-8);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+// Full-bleed band between the article and the author.
+.divider {
+  height: var(--spacing-8);
+  margin: var(--spacing-40) calc(var(--spacing-24) * -1);
+  border: 0;
+  border-top: 1px solid var(--color-gray-150);
+  background: var(--color-gray-100);
+}

@@ -1,0 +1,144 @@
+@use "@/styles/mixins" as mx;
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: 0 var(--spacing-16) var(--spacing-16);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-semibold);
+}
+
+%pill {
+  @include mx.reset-button;
+  flex-shrink: 0;
+  padding: var(--spacing-8) var(--spacing-14);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  text-align: center;
+  text-decoration: none;
+}
+
+.edit {
+  @extend %pill;
+  background: var(--color-gray-150);
+  color: var(--color-gray-600);
+  letter-spacing: var(--letter-spacing-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.follow {
+  @extend %pill;
+  background: var(--color-gray-900);
+  color: var(--color-gray-100);
+}
+
+.following {
+  @extend %pill;
+  background: var(--color-gray-150);
+  color: var(--color-gray-900);
+}
+
+.counts {
+  display: flex;
+  align-items: center;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-slate);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+  text-decoration: none;
+
+  strong {
+    color: var(--color-gray-700);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.divider {
+  width: 1px;
+  height: var(--size-12);
+  margin-inline: var(--spacing-8);
+  background: var(--color-gray-300);
+}
+
+.sentence {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  padding: var(--spacing-10) var(--spacing-12);
+  border-radius: var(--radius-8);
+  background: var(--sentence-bg);
+  color: var(--sentence-color);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.sentenceIcon {
+  flex-shrink: 0;
+  width: var(--size-24);
+  height: var(--size-24);
+}
+
+// Sentence themes.
+.sentence1 {
+  --sentence-color: var(--color-primary);
+  --sentence-bg: var(--color-sentence-orange-bg);
+}
+
+.sentence2 {
+  --sentence-color: var(--color-sentence-green);
+  --sentence-bg: var(--color-sentence-green-bg);
+}
+
+.sentence3 {
+  --sentence-color: var(--color-sentence-purple);
+  --sentence-bg: var(--color-sentence-purple-bg);
+}
+
+.sentence4 {
+  --sentence-color: var(--color-sentence-pink);
+  --sentence-bg: var(--color-sentence-pink-bg);
+}
+
+.sentence5 {
+  --sentence-color: var(--color-sentence-cyan);
+  --sentence-bg: var(--color-sentence-cyan-bg);
+}
+
+.sentence6 {
+  --sentence-color: var(--color-gray-600);
+  --sentence-bg: var(--color-gray-150);
+}

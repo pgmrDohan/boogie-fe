@@ -1,0 +1,17 @@
+.editor {
+  position: relative;
+  flex: 1;
+  outline: none;
+  caret-color: var(--color-primary);
+  white-space: pre-wrap;
+
+  // The editor holds one empty <p> when there is no content.
+  &[data-empty]::before {
+    content: attr(data-placeholder);
+    // Auto insets keep it at its static position (inside the padding),
+    // overlapping the empty first paragraph.
+    position: absolute;
+    color: var(--color-gray-400);
+    pointer-events: none;
+  }
+}

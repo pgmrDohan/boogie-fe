@@ -1,0 +1,53 @@
+@use "@/styles/mixins" as mx;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-inline: var(--spacing-16);
+}
+
+.inputRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-gray-800);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  letter-spacing: var(--letter-spacing-h5);
+
+  &::placeholder {
+    color: var(--color-gray-400);
+  }
+}
+
+.clear {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  color: var(--color-gray-200);
+
+  svg {
+    width: var(--size-20);
+    height: var(--size-20);
+  }
+}
+
+.count {
+  align-self: flex-end;
+  padding-inline: var(--spacing-8);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+}

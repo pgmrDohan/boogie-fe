@@ -1,0 +1,32 @@
+@use "@/styles/mixins" as mx;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--spacing-48) + var(--layout-safe-bottom));
+  background: var(--color-white);
+}
+
+.title {
+  flex: 1;
+  margin-top: var(--spacing-48);
+  padding-inline: var(--spacing-16);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--letter-spacing-h2);
+  font-weight: var(--font-weight-semibold);
+  white-space: pre-line;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+  padding-inline: var(--spacing-16);
+}
+
+.confirm {
+  @include mx.primary-button;
+}

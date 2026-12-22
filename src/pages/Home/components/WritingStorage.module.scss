@@ -1,0 +1,109 @@
+@use "@/styles/mixins" as mx;
+
+.list {
+  @include mx.hide-scrollbar;
+  display: flex;
+  gap: var(--spacing-16);
+  padding: var(--spacing-4) var(--spacing-16) var(--spacing-16);
+  margin-bottom: calc(var(--spacing-16) * -1);
+  overflow-x: auto;
+  scroll-padding-inline: var(--spacing-16);
+  scroll-snap-type: x mandatory;
+  list-style: none;
+
+  > li {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.card {
+  @include mx.reset-button;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--size-160) + var(--size-30));
+  min-height: calc(var(--size-120) + var(--size-14));
+  padding: var(--spacing-16);
+  border-radius: var(--radius-16);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card-soft);
+  text-align: left;
+}
+
+.type {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.typeIcon {
+  width: var(--size-36);
+  height: var(--size-36);
+  filter: drop-shadow(var(--shadow-card-soft));
+}
+
+.typeLabel {
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  letter-spacing: var(--letter-spacing-tiny);
+  font-weight: var(--font-weight-semibold);
+}
+
+.daily {
+  background: var(--color-material-daily-bg);
+  color: var(--color-material-daily);
+}
+
+.creative {
+  background: var(--color-material-creative-bg);
+  color: var(--color-material-creative);
+}
+
+.deep {
+  background: var(--color-material-deep-bg);
+  color: var(--color-material-deep);
+}
+
+// Flag hanging from the top edge.
+.pick {
+  position: absolute;
+  top: 0;
+  right: var(--spacing-16);
+  padding: var(--spacing-8) var(--spacing-6);
+  border-radius: 0 0 var(--radius-4) var(--radius-4);
+  background: var(--color-gray-800);
+  color: var(--color-white);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  letter-spacing: var(--letter-spacing-tiny);
+  font-weight: var(--font-weight-medium);
+}
+
+.title {
+  @include mx.line-clamp(1);
+  margin-block: var(--spacing-12);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  letter-spacing: var(--letter-spacing-caption-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.viewIcon {
+  width: var(--size-12);
+  height: var(--size-12);
+  stroke: currentColor;
+}

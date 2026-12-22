@@ -1,0 +1,49 @@
+.page {
+  min-height: 100dvh;
+  padding-bottom: var(--layout-safe-bottom);
+  background: var(--color-white);
+}
+
+// /profile sits above the fixed main tab bar.
+.withTabBar {
+  padding-bottom: calc(
+    var(--layout-tab-bar-height) + var(--layout-safe-bottom)
+  );
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-16);
+  height: calc(var(--size-44) + var(--layout-safe-top));
+  padding: var(--layout-safe-top) var(--spacing-16) 0;
+}
+
+.topBarButton {
+  display: grid;
+  place-items: center;
+  color: var(--color-gray-900);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+// The bookmark outline has no fill of its own.
+.bookmark {
+  fill: none;
+}
+
+// The tab labels stay visible while the posts scroll.
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-white);
+}
+
+.tabsBelowHeader {
+  top: calc(var(--layout-header-height) + var(--layout-safe-top));
+}

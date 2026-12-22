@@ -1,0 +1,69 @@
+@use "@/styles/mixins" as mx;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-white);
+}
+
+.saveButton {
+  @include mx.reset-button;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+
+  &:disabled {
+    color: var(--color-gray-400);
+  }
+}
+
+.loading {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.list {
+  padding-block: var(--spacing-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-12) var(--spacing-16);
+  cursor: grab;
+}
+
+// RN: 61px.
+.cover {
+  flex-shrink: 0;
+  width: var(--size-64);
+  margin-right: var(--spacing-10);
+  border-radius: var(--radius-8);
+}
+
+.name {
+  min-width: 0;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.count {
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.handle {
+  flex-shrink: 0;
+  width: var(--size-24);
+  height: var(--size-24);
+  margin-left: auto;
+  color: var(--color-gray-400);
+}

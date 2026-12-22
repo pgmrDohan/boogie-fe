@@ -1,0 +1,19 @@
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.icon {
+  width: var(--size-18);
+  height: var(--size-18);
+}

@@ -1,0 +1,36 @@
+@use "@/styles/mixins" as mx;
+
+.step {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-inline: var(--spacing-16);
+  overflow-y: auto;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.title {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--letter-spacing-h2);
+  font-weight: var(--font-weight-semibold);
+  white-space: pre-line;
+}
+
+.description {
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.submit {
+  @include mx.primary-button;
+  flex-shrink: 0;
+}

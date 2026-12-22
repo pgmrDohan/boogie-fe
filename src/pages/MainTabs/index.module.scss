@@ -1,0 +1,62 @@
+@use "@/styles/mixins" as mx;
+
+.bar {
+  @include mx.fixed-column;
+  bottom: 0;
+  z-index: var(--z-tab-bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: calc(var(--layout-tab-bar-height) + var(--layout-safe-bottom));
+  padding: var(--spacing-6) var(--spacing-6) var(--layout-safe-bottom);
+  border-top: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+  color: var(--color-gray-600);
+}
+
+.dark {
+  border-top-color: var(--color-black);
+  background: var(--color-black);
+}
+
+.tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-micro);
+  line-height: var(--line-height-micro);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.active {
+  color: var(--color-gray-900);
+
+  .dark & {
+    color: var(--color-gray-200);
+  }
+}
+
+.filled {
+  fill: currentColor;
+}
+
+.create {
+  display: grid;
+  place-items: center;
+  width: var(--size-40);
+  height: var(--size-40);
+  border-radius: var(--radius-20);
+  background: var(--color-gray-900);
+  color: var(--color-white);
+
+  svg {
+    width: var(--size-28);
+    height: var(--size-28);
+  }
+}

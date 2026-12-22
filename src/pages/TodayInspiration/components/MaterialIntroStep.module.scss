@@ -1,0 +1,25 @@
+.step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  padding-top: calc(var(--spacing-60) + var(--spacing-24));
+}
+
+.action {
+  position: relative;
+  display: grid;
+}

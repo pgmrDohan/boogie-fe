@@ -1,0 +1,33 @@
+@use "@/styles/mixins" as mx;
+
+.section {
+  margin-top: var(--spacing-40);
+}
+
+.title {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  letter-spacing: var(--letter-spacing-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+// Bleeds to the panel edges; cards snap to the panel's content edge.
+.list {
+  @include mx.hide-scrollbar;
+  display: flex;
+  gap: var(--spacing-16);
+  margin: var(--spacing-20) calc(var(--spacing-24) * -1) 0;
+  padding-inline: var(--spacing-24);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--spacing-24);
+}
+
+// RN: 150 wide.
+.card {
+  flex-shrink: 0;
+  width: calc(var(--size-120) + var(--size-30));
+  scroll-snap-align: start;
+}

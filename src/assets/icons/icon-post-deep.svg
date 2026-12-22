@@ -1,0 +1,30 @@
+<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#post-deep-clip0_23_88)">
+<circle cx="18" cy="18" r="18" fill="white"/>
+<mask id="post-deep-mask0_23_88" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
+<circle cx="18" cy="18" r="18" fill="white"/>
+</mask>
+<g mask="url(#post-deep-mask0_23_88)">
+<path d="M10.8144 12.8435C4.89184 14.6435 -0.798482 13.0612 -2.90332 12.0451L-1.81461 32.8758L7.11281 34.5452L37.5241 30.6258L41.2983 13.6419C40.137 14.8274 36.1741 16.3273 29.6128 12.8435C21.4112 8.48863 18.2176 10.5935 10.8144 12.8435Z" fill="url(#post-deep-paint0_linear_23_88)"/>
+<path d="M18.7252 16.5454C9.84137 14.2808 1.42685 20.1986 -1.66992 23.4405L8.20105 35.7065L37.0881 33.3839L37.7414 13.7871C35.1043 15.6501 27.6091 18.8099 18.7252 16.5454Z" fill="url(#post-deep-paint1_linear_23_88)"/>
+<path d="M18.4349 25.1132C27.3188 22.8487 35.7333 28.7665 38.8301 32.0084L28.9591 44.2743L0.0720139 41.9518L-0.581211 22.355C2.05589 24.2179 9.55105 27.3777 18.4349 25.1132Z" fill="url(#post-deep-paint2_linear_23_88)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="post-deep-paint0_linear_23_88" x1="19.1975" y1="10.3066" x2="19.1975" y2="34.5452" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CAF3F7"/>
+<stop offset="1" stop-color="#BEF3FB"/>
+</linearGradient>
+<linearGradient id="post-deep-paint1_linear_23_88" x1="18.0357" y1="13.7871" x2="18.0357" y2="35.7065" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9DE4EB"/>
+<stop offset="1" stop-color="#E3FCFF"/>
+</linearGradient>
+<linearGradient id="post-deep-paint2_linear_23_88" x1="19.1244" y1="22.355" x2="19.1244" y2="44.2743" gradientUnits="userSpaceOnUse">
+<stop stop-color="#96E2E9"/>
+<stop offset="1" stop-color="#E3FCFF"/>
+</linearGradient>
+<clipPath id="post-deep-clip0_23_88">
+<rect width="36" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>

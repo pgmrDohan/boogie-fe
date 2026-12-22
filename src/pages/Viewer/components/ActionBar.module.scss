@@ -1,0 +1,51 @@
+@use "@/styles/mixins" as mx;
+
+// The last row of the viewer grid, so it never covers the article.
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--size-48) + var(--layout-safe-bottom));
+  padding: var(--spacing-6) var(--spacing-20)
+    calc(var(--spacing-6) + var(--layout-safe-bottom));
+  border-top: 1px solid var(--color-gray-150);
+  background: var(--color-white);
+}
+
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.item {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-black);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.shined {
+  color: var(--color-primary);
+
+  .icon {
+    fill: currentColor;
+  }
+}
+
+.disabled {
+  color: var(--color-gray-500);
+}
+
+.icon {
+  width: var(--size-24);
+  height: var(--size-24);
+}
+
+.bookmark {
+  color: var(--color-gray-900);
+}

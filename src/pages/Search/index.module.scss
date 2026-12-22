@@ -1,0 +1,164 @@
+@use "@/styles/mixins" as mx;
+
+.page {
+  min-height: 100dvh;
+  padding-bottom: calc(var(--layout-safe-bottom) + var(--spacing-20));
+  background: var(--color-white);
+}
+
+// Search bar and result tabs stay on top while the results scroll.
+.top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  padding-top: calc(var(--layout-safe-top) + var(--spacing-8));
+  background: var(--color-white);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding-inline: var(--spacing-16);
+}
+
+.iconButton {
+  @include mx.reset-button;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+}
+
+.backIcon {
+  width: var(--size-24);
+  height: var(--size-24);
+  color: var(--color-gray-900);
+}
+
+.closeIcon {
+  width: var(--size-18);
+  height: var(--size-18);
+  color: var(--color-gray-500);
+}
+
+// RN: 38px tall pill.
+.field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-10);
+  height: var(--size-40);
+  padding-inline: var(--spacing-16);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+  color: var(--color-gray-900);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+
+  &::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  // We draw our own clear button.
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+// RN: left-aligned labels, regular weight, indicator 10px wider than the label.
+.top .tabs {
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-8);
+  padding-inline: var(--spacing-20);
+
+  [role="tab"] {
+    padding-inline: var(--spacing-10);
+    color: var(--color-gray-600);
+    font-weight: var(--font-weight-regular);
+  }
+
+  [role="tab"][aria-selected="true"] {
+    color: var(--color-gray-900);
+    font-weight: var(--font-weight-regular);
+  }
+}
+
+.ad {
+  margin-top: var(--spacing-16);
+}
+
+// The pager is as tall as its tallest page; keep the hidden tab from adding
+// scroll length to the visible one.
+.pager {
+  align-items: flex-start;
+
+  > [inert] {
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+}
+
+.recentHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.recentTitle {
+  flex: 1;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.clearAll {
+  @include mx.reset-button;
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+.recentList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.recentText {
+  @include mx.reset-button;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

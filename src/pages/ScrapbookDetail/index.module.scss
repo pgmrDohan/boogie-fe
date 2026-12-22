@@ -1,0 +1,245 @@
+@use "@/styles/mixins" as mx;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: var(--layout-safe-bottom);
+  background: var(--color-white);
+}
+
+// 스크랩북 정보
+.info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+}
+
+// Half the row, like the RN 171px cover on a 390px screen.
+.cover {
+  flex: 0 0 calc(50% - var(--spacing-8));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--color-gray-200);
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.title {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.tempBadge {
+  flex-shrink: 0;
+  padding: var(--spacing-2) var(--spacing-6);
+  border-radius: var(--radius-4);
+  background: var(--color-gray-150);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  font-weight: var(--font-weight-medium);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-gray-400);
+}
+
+.date {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+}
+
+.metaDivider {
+  width: 1px;
+  height: var(--size-12);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+}
+
+.count {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.description {
+  margin-top: var(--spacing-16);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: pre-line;
+}
+
+.sectionDivider {
+  height: var(--spacing-8);
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-gray-150);
+  background: var(--color-gray-100);
+}
+
+// 빈 상태
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-16);
+  padding-block: var(--spacing-40);
+}
+
+.emptyImage {
+  width: var(--size-50);
+  height: auto;
+}
+
+.emptyTitle {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+.emptyButton {
+  padding: var(--spacing-10) var(--spacing-16);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-12);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+// 정렬 및 보기 방식
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-12) var(--spacing-16) var(--spacing-6);
+}
+
+.sortButton {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4) var(--spacing-10);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-full);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-lg);
+}
+
+.chevron {
+  width: var(--size-18);
+  height: var(--size-18);
+}
+
+.viewToggle {
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.viewButton {
+  @include mx.reset-button;
+  display: flex;
+  padding: var(--spacing-4);
+  color: var(--color-gray-200);
+
+  &[aria-pressed="true"] {
+    color: var(--color-gray-900);
+  }
+
+  // RN: 22.167px.
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-20) var(--spacing-16);
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-20);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+// 바텀시트 (정렬, 더보기)
+.sheetList {
+  padding-inline: var(--spacing-24);
+
+  li + li {
+    border-top: 1px solid var(--color-gray-150);
+  }
+}
+
+.sortOption,
+.menuOption {
+  text-align: start;
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.sortOption {
+  text-align: start;
+  justify-content: space-between;
+  padding-block: var(--spacing-16);
+
+  &[aria-pressed="true"] {
+    color: var(--color-primary);
+  }
+}
+
+.checkIcon {
+  width: var(--size-20);
+  height: var(--size-20);
+}
+
+.menuOption {
+  gap: var(--spacing-16);
+  padding-block: var(--spacing-16);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.danger {
+  color: var(--color-alert);
+}

@@ -1,0 +1,66 @@
+// Keys are pixel values (1rem = 10px); utilities read as .p-16, .mt-8, .gap-12.
+$spacings: (
+  "2": 0.2rem,
+  "4": 0.4rem,
+  "6": 0.6rem,
+  "8": 0.8rem,
+  "10": 1rem,
+  "12": 1.2rem,
+  "14": 1.4rem,
+  "16": 1.6rem,
+  "20": 2rem,
+  "24": 2.4rem,
+  "32": 3.2rem,
+  "40": 4rem,
+  "48": 4.8rem,
+  "60": 6rem,
+);
+
+:root {
+  @each $name, $size in $spacings {
+    --spacing-#{$name}: #{$size};
+  }
+}
+
+@each $name, $size in $spacings {
+  .m-#{$name} {
+    margin: $size;
+  }
+  .mt-#{$name} {
+    margin-top: $size;
+  }
+  .mr-#{$name} {
+    margin-right: $size;
+  }
+  .mb-#{$name} {
+    margin-bottom: $size;
+  }
+  .ml-#{$name} {
+    margin-left: $size;
+  }
+
+  .p-#{$name} {
+    padding: $size;
+  }
+  .pt-#{$name} {
+    padding-top: $size;
+  }
+  .pr-#{$name} {
+    padding-right: $size;
+  }
+  .pb-#{$name} {
+    padding-bottom: $size;
+  }
+  .pl-#{$name} {
+    padding-left: $size;
+  }
+  .px-#{$name} {
+    padding-inline: $size;
+  }
+  .py-#{$name} {
+    padding-block: $size;
+  }
+  .gap-#{$name} {
+    gap: $size;
+  }
+}

@@ -1,0 +1,50 @@
+<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#post-daily-clip0_23_88)">
+<g filter="url(#post-daily-filter0_d_23_88)">
+<circle cx="18" cy="18" r="18" transform="rotate(180 18 18)" fill="url(#post-daily-paint0_linear_23_88)"/>
+</g>
+<mask id="post-daily-mask0_23_88" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
+<circle cx="18" cy="18" r="18" transform="rotate(180 18 18)" fill="url(#post-daily-paint1_linear_23_88)"/>
+</mask>
+<g mask="url(#post-daily-mask0_23_88)">
+<path d="M24.6867 13.9118C28.4369 13.0405 30.7926 16.5547 31.5016 18.4207L23.8111 25.2752L18.0001 26.5971L8.04186 21.6011C6.66336 20.473 4.48117 17.405 6.78041 14.1578C9.07964 10.9107 12.7186 12.0785 14.2507 13.0684C14.4004 11.9522 15.533 9.71118 18.8655 9.67601C22.1981 9.64085 24.1349 12.4852 24.6867 13.9118Z" fill="url(#post-daily-paint2_linear_23_88)"/>
+<path d="M6.42692 12.5431C2.53305 10.7798 -0.0934858 13.2778 -0.920017 14.7472L-2.38871 29.2574L3.67251 37.0635L10.8358 36.0533L15.7031 31.2778C15.7031 28.8594 15.5011 23.4349 14.6929 21.0839C13.8848 18.7329 10.621 18.941 9.09019 19.339C9.82488 17.8084 10.3208 14.3063 6.42692 12.5431Z" fill="url(#post-daily-paint3_linear_23_88)"/>
+<path d="M28.8936 19.6723C33.224 15.9791 38.4137 19.1628 40.4673 21.2162L34.6685 35.6568L27.9412 41.3411L11.9976 41.2429C9.52512 40.6379 4.83151 37.9427 5.83678 32.0022C6.84205 26.0617 12.2683 25.2062 14.8557 25.521C14.3711 23.9083 14.4761 20.1129 18.7737 17.8325C23.0713 15.5522 27.3109 18.1089 28.8936 19.6723Z" fill="url(#post-daily-paint4_linear_23_88)"/>
+</g>
+</g>
+<defs>
+<filter id="post-daily-filter0_d_23_88" x="-5.625" y="-5.625" width="47.25" height="47.25" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2.8125"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_23_88"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_23_88" result="shape"/>
+</filter>
+<linearGradient id="post-daily-paint0_linear_23_88" x1="18" y1="17.8125" x2="18" y2="36" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD2C6"/>
+<stop offset="1" stop-color="#FFE6D8"/>
+</linearGradient>
+<linearGradient id="post-daily-paint1_linear_23_88" x1="18" y1="0" x2="18" y2="36" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC851"/>
+<stop offset="1" stop-color="#FFEBBF"/>
+</linearGradient>
+<linearGradient id="post-daily-paint2_linear_23_88" x1="17.1265" y1="20.5719" x2="17.3427" y2="9.33251" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F1F1F1"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="post-daily-paint3_linear_23_88" x1="13.2235" y1="32.6553" x2="6.65721" y2="11.9366" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F0EEEE"/>
+<stop offset="0.682692" stop-color="white"/>
+</linearGradient>
+<linearGradient id="post-daily-paint4_linear_23_88" x1="20.2196" y1="42.7377" x2="25.0191" y2="16.3368" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="post-daily-clip0_23_88">
+<rect width="36" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>

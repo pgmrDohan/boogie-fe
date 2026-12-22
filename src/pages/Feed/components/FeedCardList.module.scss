@@ -1,0 +1,13 @@
+.status {
+  display: grid;
+  place-items: center;
+  padding-block: var(--spacing-40);
+}
+
+.empty {
+  padding-block: var(--spacing-40);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  text-align: center;
+}

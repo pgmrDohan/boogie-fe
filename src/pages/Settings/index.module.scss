@@ -1,0 +1,78 @@
+@use "@/styles/mixins" as mx;
+
+.container {
+  min-height: 100dvh;
+  background: var(--color-white);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-20) var(--spacing-16);
+  color: var(--color-gray-900);
+}
+
+.nickname {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.profileArrow {
+  width: var(--size-18);
+  height: var(--size-18);
+}
+
+// Sections are separated by a hairline with 20px above and 40px below.
+.section {
+  margin-top: var(--spacing-20);
+  padding: var(--spacing-40) var(--spacing-16) 0;
+  border-top: 1px solid var(--color-gray-150);
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+}
+
+.last {
+  padding-bottom: calc(var(--spacing-40) + var(--layout-safe-bottom));
+}
+
+.sectionTitle {
+  padding-block: var(--spacing-8);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.item {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-10);
+  width: 100%;
+  min-height: calc(var(--size-44) + var(--spacing-2));
+  padding-block: var(--spacing-8);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  text-align: start;
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: var(--size-20);
+  height: var(--size-20);
+  color: var(--color-gray-400);
+}
+
+.version {
+  color: var(--color-gray-500);
+}

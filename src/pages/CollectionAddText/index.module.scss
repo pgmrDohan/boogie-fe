@@ -1,0 +1,41 @@
+@use "@/styles/mixins" as mx;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.complete {
+  @include mx.reset-button;
+  color: var(--color-gray-300);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+// Something is selected (stays orange while adding).
+.completeActive {
+  color: var(--color-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-20) var(--spacing-16);
+  padding: var(--spacing-16) var(--spacing-16)
+    calc(var(--spacing-20) + var(--layout-safe-bottom));
+}
+
+// Fills the remaining space with a centered spinner.
+.loading {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding-block: var(--spacing-60);
+}

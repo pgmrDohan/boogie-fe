@@ -1,0 +1,77 @@
+@use "@/styles/mixins" as mx;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.save {
+  @include mx.reset-button;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-regular);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.list {
+  padding-block: var(--spacing-4) var(--layout-safe-bottom);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-14);
+  padding: var(--spacing-12) var(--spacing-16);
+  cursor: grab;
+}
+
+.cover {
+  flex: none;
+  width: var(--size-64);
+  border-radius: var(--radius-8);
+}
+
+.name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-4);
+  min-width: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.title {
+  overflow: hidden;
+  color: var(--color-gray-900);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  flex: none;
+  color: var(--color-gray-400);
+  font-weight: var(--font-weight-regular);
+}
+
+.handle {
+  flex: none;
+  width: var(--size-24);
+  height: var(--size-24);
+  color: var(--color-gray-400);
+}
+
+// Fills the remaining space with a centered spinner.
+.loading {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding-block: var(--spacing-60);
+}

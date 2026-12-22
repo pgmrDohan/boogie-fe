@@ -1,0 +1,32 @@
+@use "@/styles/mixins" as mx;
+
+.overlay {
+  @include mx.fixed-column;
+  inset-block: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-black);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(var(--layout-safe-top) + var(--spacing-12)) var(--spacing-20)
+    var(--spacing-12);
+
+  button {
+    @include mx.reset-button;
+    color: var(--color-white);
+    font-size: var(--font-size-body-lg);
+  }
+}
+
+.done {
+  font-weight: var(--font-weight-semibold);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+}

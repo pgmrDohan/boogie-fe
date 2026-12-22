@@ -1,0 +1,63 @@
+@use "@/styles/mixins" as mx;
+
+.dialog {
+  margin: auto;
+  width: min(
+    calc(100% - var(--spacing-48)),
+    calc(var(--layout-max-width) - var(--spacing-48))
+  );
+  border: 0;
+  border-radius: var(--radius-16);
+  padding: var(--spacing-24) var(--spacing-20) var(--spacing-16);
+  background: var(--color-white);
+  color: var(--color-gray-900);
+  text-align: center;
+
+  &::backdrop {
+    background: var(--theme-dim);
+  }
+}
+
+.title {
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.message {
+  margin-top: var(--spacing-8);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-20);
+
+  button {
+    @include mx.reset-button;
+    flex: 1;
+    height: var(--size-48);
+    border-radius: var(--radius-12);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  // .actions .x outranks .actions button, so these win over the reset.
+  .cancel {
+    background: var(--color-gray-150);
+    color: var(--color-gray-700);
+  }
+
+  .confirm {
+    background: var(--color-gray-900);
+    color: var(--color-white);
+  }
+
+  .destructive {
+    background: var(--color-alert);
+    color: var(--color-white);
+  }
+}

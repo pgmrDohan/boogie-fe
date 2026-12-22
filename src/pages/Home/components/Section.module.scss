@@ -1,0 +1,26 @@
+.title {
+  padding-inline: var(--spacing-16);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  letter-spacing: var(--letter-spacing-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.strong {
+  margin-left: var(--spacing-4);
+  font-weight: var(--font-weight-bold);
+}
+
+.description {
+  margin-top: var(--spacing-6);
+  padding-inline: var(--spacing-16);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.body {
+  margin-top: var(--spacing-20);
+}

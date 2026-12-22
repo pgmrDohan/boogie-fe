@@ -1,0 +1,19 @@
+.background {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 390 / 340;
+  pointer-events: none;
+}
+
+.warm {
+  stop-color: var(--color-report-gold);
+}
+
+.cream {
+  stop-color: var(--color-report-cream);
+}
+
+.light {
+  stop-color: var(--color-report-ivory);
+}

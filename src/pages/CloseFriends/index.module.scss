@@ -1,0 +1,81 @@
+@use "@/styles/mixins" as mx;
+
+.container {
+  min-height: 100dvh;
+  padding-bottom: var(--layout-safe-bottom);
+  background: var(--color-white);
+}
+
+.save {
+  @include mx.reset-button;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+
+  &:disabled {
+    color: var(--color-gray-400);
+  }
+}
+
+.info {
+  margin-inline: var(--spacing-16);
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-8);
+  background: var(--color-gray-150);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+  cursor: pointer;
+
+  &:has(:focus-visible) {
+    outline: var(--border-medium) solid var(--color-primary);
+    outline-offset: calc(-1 * var(--border-medium));
+  }
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-width: 0;
+  margin-right: var(--spacing-8);
+}
+
+.username {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bio {
+  @include mx.line-clamp(1);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+// Press feedback replaces the app's Animated scale bounce.
+.check {
+  flex-shrink: 0;
+  width: var(--size-24);
+  height: var(--size-24);
+  color: var(--color-gray-300);
+  transition: scale var(--motion-base) var(--motion-ease);
+
+  .item:active & {
+    scale: 0.8;
+    transition-duration: var(--motion-fast);
+  }
+}

@@ -1,0 +1,139 @@
+@use "sass:meta";
+
+// Map values emit --color-<name> (or --color-<name>-<shade> for nested maps).
+// "default" shades emit --color-<name>.
+$colors: (
+  "black": #000000,
+  "white": #ffffff,
+  "gray": (
+    "100": #fafafa,
+    "150": #f1f1f2,
+    "200": #e3e4e5,
+    "300": #c8cacc,
+    "400": #a9adb2,
+    "500": #939699,
+    "600": #747a81,
+    "700": #5c6166,
+    "800": #45494d,
+    "900": #2e3133,
+    "1000": #17181a,
+  ),
+  "neutral": (
+    "200": #e5e5e5,
+    "400": #a3a3a3,
+    "900": #171717,
+  ),
+  "slate": #8f9499,
+  "primary": (
+    "100": #fef5f0,
+    "default": #f7752b,
+    "800": #f9c5a2,
+    "900": #f9945b,
+  ),
+  "alert": #ff2929,
+  // Category palettes: "나의 문장" sentence themes, profile theme rings,
+  // writing moods / materials and the monthly report.
+  "sentence": (
+      "orange-bg": #fff0e8,
+      "green": #4caf4c,
+      "green-bg": #edfaed,
+      "purple": #9b59d6,
+      "purple-bg": #f3eaff,
+      "pink": #e06060,
+      "pink-bg": #fff0f0,
+      "cyan": #2baf9b,
+      "cyan-bg": #e8faf7,
+    ),
+  "thema": (
+    "green": #71e771,
+    "purple": #c28dff,
+    "pink": #ff8284,
+    "cyan": #54d2bf,
+  ),
+  "mood": (
+    "daily": #eaa557,
+    "creative": #84ea57,
+    "deep": #57eaba,
+  ),
+  "material": (
+    "daily": #dd6d51,
+    "daily-bg": #fff0ea,
+    "creative": #78854e,
+    "creative-bg": #eff8d4,
+    "deep": #1a8d97,
+    "deep-bg": #ddf2f4,
+  ),
+  "inspiration": (
+    "sand": #b5a395,
+    "violet": #a600ff,
+    "sky": #4aa6ea,
+  ),
+  "report": (
+    "gold": #ffd997,
+    "cream": #fff4e0,
+    "ivory": #fffdfb,
+    "chip": #fff3de,
+    "chip-text": #ff8800,
+    "rank": #ff9300,
+  ),
+  "kakao": #fee500,
+  "kakao-text": #191700,
+  "shadow-brown": #401801,
+  "black-20": rgba(0, 0, 0, 0.2),
+  "black-30": rgba(0, 0, 0, 0.3),
+  "black-50": rgba(0, 0, 0, 0.5),
+  "black-60": rgba(0, 0, 0, 0.6),
+  "black-65": rgba(0, 0, 0, 0.65),
+  "black-70": rgba(0, 0, 0, 0.7),
+  "white-07": rgba(255, 255, 255, 0.07),
+  "white-15": rgba(255, 255, 255, 0.15),
+  "white-20": rgba(255, 255, 255, 0.2),
+  "white-25": rgba(255, 255, 255, 0.25),
+  "white-40": rgba(255, 255, 255, 0.4),
+  "white-50": rgba(255, 255, 255, 0.5),
+  "white-60": rgba(255, 255, 255, 0.6),
+  "white-70": rgba(255, 255, 255, 0.7),
+  "inactive-dot": rgba(189, 189, 189, 0.3),
+);
+
+// Boogie has a single (light) design. Both themes carry the same values so the
+// boilerplate theme switch keeps working without a half-designed dark mode.
+$light-theme: (
+  "background": #ffffff,
+  "text": #2e3133,
+  "subtext": #747a81,
+  "border": #e3e4e5,
+  "dim": rgba(0, 0, 0, 0.3),
+  "outside": #f1f1f2,
+);
+
+$themes: (
+  "light": $light-theme,
+  "dark": $light-theme,
+);
+
+:root {
+  @each $color-name, $shades in $colors {
+    @if meta.type-of($shades) == "map" {
+      @each $shade-name, $color-value in $shades {
+        @if $shade-name == "default" {
+          --color-#{$color-name}: #{$color-value};
+        } @else {
+          --color-#{$color-name}-#{$shade-name}: #{$color-value};
+        }
+      }
+    } @else {
+      --color-#{$color-name}: #{$shades};
+    }
+  }
+}
+
+html {
+  @each $theme-name, $theme-values in $themes {
+    &[data-theme="#{$theme-name}"] {
+      @each $key, $value in $theme-values {
+        --theme-#{$key}: #{$value};
+      }
+    }
+  }
+}

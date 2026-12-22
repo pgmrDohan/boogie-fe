@@ -1,0 +1,63 @@
+<svg viewBox="0 0 105 53" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#viewer-feedback-coach-clip0_7457_31473)">
+<circle cx="80" cy="28" r="25" fill="#F7F5EC"/>
+<rect x="81.998" y="35.001" width="5" height="17" fill="#DEE1E2"/>
+<mask id="viewer-feedback-coach-mask0_7457_31473" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="81" y="35" width="6" height="12">
+<rect x="81.998" y="35.001" width="5" height="11.0345" fill="#C1CBCC"/>
+</mask>
+<g mask="url(#viewer-feedback-coach-mask0_7457_31473)">
+<path d="M79.916 37.7605C82.5549 39.0479 87.916 41.6778 88.2493 41.8985L88.666 34.4502H79.916V37.7605Z" fill="#C8CACC"/>
+</g>
+<path d="M63.2598 19.8154C63.2598 14.3201 67.7146 9.86523 73.21 9.86523C78.7053 9.86523 83.1601 14.3201 83.1601 19.8154V35.8576H65.572C64.295 35.8576 63.2598 34.8224 63.2598 33.5454V19.8154Z" fill="#6A9799"/>
+<g clip-path="url(#viewer-feedback-coach-clip1_7457_31473)">
+<rect x="18.7656" y="23.001" width="28.1081" height="16" rx="1.72973" transform="rotate(13.6171 18.7656 23.001)" fill="white"/>
+<rect x="18.7607" y="22.999" width="28.1081" height="16" transform="rotate(13.6171 18.7607 22.999)" fill="#E3E6E8"/>
+<path d="M30.6903 33.4504L42.3131 45.1647L14.9951 38.5471L30.6903 33.4504Z" fill="#DBDDDF"/>
+<path d="M30.3856 34.7179L46.0807 29.6212L18.7627 23.0036L30.3856 34.7179Z" fill="#F3F4F5"/>
+</g>
+<g filter="url(#viewer-feedback-coach-filter0_d_7457_31473)">
+<g clip-path="url(#viewer-feedback-coach-clip2_7457_31473)">
+<rect x="68" y="19.9844" width="22.8378" height="13" rx="1.40541" transform="rotate(-4.9818 68 19.9844)" fill="white"/>
+<g filter="url(#viewer-feedback-coach-filter1_d_7457_31473)">
+<rect x="67.998" y="19.9863" width="22.8378" height="13" transform="rotate(-4.9818 67.998 19.9863)" fill="#DEE3E6"/>
+</g>
+<path d="M79.8924 24.9391L91.8784 30.9479L69.1268 32.9311L79.8924 24.9391Z" fill="#DEE3E6"/>
+<path d="M79.9871 25.9967L90.7527 18.0046L68.0011 19.9878L79.9871 25.9967Z" fill="#F3F4F5"/>
+</g>
+</g>
+<path d="M95.3428 9.87793C100.743 9.98741 105.087 14.3966 105.087 19.8232V33.5527C105.087 34.8295 104.052 35.8651 102.775 35.8652H72.5996V35.8594H83.1582V19.8174C83.1582 14.4009 78.8307 9.99837 73.4443 9.87305H95.3428V9.87793ZM72.9717 9.87305C72.8471 9.87596 72.723 9.87927 72.5996 9.88672V9.87305H72.9717Z" fill="currentColor"/>
+<rect x="95.752" y="7.83398" width="5.68582" height="4.0613" rx="0.812261" fill="#FF8C76"/>
+<rect x="95.4629" y="7.83398" width="1.74056" height="10.4433" rx="0.870279" fill="#F37764"/>
+</g>
+<defs>
+<filter id="viewer-feedback-coach-filter0_d_7457_31473" x="64" y="18.001" width="31.8809" height="22.9346" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_7457_31473"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_7457_31473" result="shape"/>
+</filter>
+<filter id="viewer-feedback-coach-filter1_d_7457_31473" x="63.998" y="18.0029" width="31.8809" height="22.9346" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_7457_31473"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_7457_31473" result="shape"/>
+</filter>
+<clipPath id="viewer-feedback-coach-clip0_7457_31473">
+<rect width="105" height="53" fill="white"/>
+</clipPath>
+<clipPath id="viewer-feedback-coach-clip1_7457_31473">
+<rect x="18.7656" y="23.001" width="28.1081" height="16" rx="1.72973" transform="rotate(13.6171 18.7656 23.001)" fill="white"/>
+</clipPath>
+<clipPath id="viewer-feedback-coach-clip2_7457_31473">
+<rect x="68" y="19.9844" width="22.8378" height="13" rx="1.40541" transform="rotate(-4.9818 68 19.9844)" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,135 @@
+@use "@/styles/mixins" as mx;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-bottom: var(--spacing-16);
+}
+
+.avatarLink {
+  width: var(--size-72);
+  height: var(--size-72);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+}
+
+// Fills the link, which sets the size.
+.avatar {
+  --avatar-size: 100%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.name {
+  flex: 1;
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-semibold);
+}
+
+.follow {
+  @include mx.reset-button;
+  padding: var(--spacing-8) var(--spacing-14);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-900);
+  color: var(--color-gray-100);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.following {
+  background: var(--color-gray-150);
+  color: var(--color-gray-900);
+}
+
+.counts {
+  display: flex;
+  align-items: center;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-slate);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+
+  strong {
+    color: var(--color-gray-700);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  & + & {
+    margin-left: var(--spacing-8);
+    padding-left: var(--spacing-8);
+    border-left: 1px solid var(--color-gray-300);
+  }
+}
+
+.sentence {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-10);
+  padding: var(--spacing-10) var(--spacing-12);
+  border-radius: var(--radius-8);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.sentenceIcon {
+  flex-shrink: 0;
+  width: var(--size-24);
+  height: var(--size-24);
+}
+
+.orange {
+  background: var(--color-sentence-orange-bg);
+  color: var(--color-primary);
+}
+
+.green {
+  background: var(--color-sentence-green-bg);
+  color: var(--color-sentence-green);
+}
+
+.purple {
+  background: var(--color-sentence-purple-bg);
+  color: var(--color-sentence-purple);
+}
+
+.pink {
+  background: var(--color-sentence-pink-bg);
+  color: var(--color-sentence-pink);
+}
+
+.cyan {
+  background: var(--color-sentence-cyan-bg);
+  color: var(--color-sentence-cyan);
+}
+
+.gray {
+  background: var(--color-gray-150);
+  color: var(--color-gray-600);
+}

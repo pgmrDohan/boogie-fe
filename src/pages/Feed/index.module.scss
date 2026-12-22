@@ -1,0 +1,182 @@
+@use "@/styles/mixins" as mx;
+
+// 0 = header over the hero (transparent, white content), 1 = header over the
+// feed (white, dark content). Registered so the scroll-driven animation below
+// interpolates it; every header colour is a color-mix() of it.
+@property --feed-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.page {
+  // RN: search row (top + 8, 38 tall, 8 below) + 48 tab bar = top + 102.
+  --feed-header-height: calc(
+    var(--layout-safe-top) + var(--spacing-8) + var(--size-40) +
+      var(--spacing-8) + var(--size-48)
+  );
+  // RN: 475px echo section.
+  --feed-hero-height: calc(var(--size-160) * 3);
+
+  min-height: 100dvh;
+  padding-bottom: calc(
+    var(--layout-tab-bar-height) + var(--layout-safe-bottom) + var(--spacing-16)
+  );
+  background: var(--color-white);
+
+  &[data-tab="follow"] {
+    padding-top: var(--feed-header-height);
+  }
+}
+
+.header {
+  @include mx.fixed-column;
+  --feed-progress: 1;
+  top: 0;
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-rows: var(--size-40) var(--size-48);
+  row-gap: var(--spacing-8);
+  height: var(--feed-header-height);
+  padding-top: calc(var(--layout-safe-top) + var(--spacing-8));
+  background: color-mix(
+    in srgb,
+    var(--color-white) calc(var(--feed-progress) * 100%),
+    transparent
+  );
+}
+
+// RN interpolated six styles from the panel's drag offset. Here one scroll
+// timeline over the hero drives --feed-progress; browsers without scroll-driven
+// animations keep the final (solid) state.
+@supports (animation-timeline: scroll()) {
+  .page[data-tab="recommend"] .header {
+    animation: collapse linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 calc(var(--feed-hero-height) - var(--feed-header-height));
+  }
+}
+
+@keyframes collapse {
+  from {
+    --feed-progress: 0;
+  }
+
+  to {
+    --feed-progress: 1;
+  }
+}
+
+.searchRow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-8);
+  padding-inline: var(--spacing-16);
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-10);
+  padding-inline: var(--spacing-16);
+  border-radius: var(--radius-full);
+  background: color-mix(
+    in srgb,
+    var(--color-gray-150) calc(var(--feed-progress) * 100%),
+    var(--color-white)
+  );
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+  color: var(--color-gray-900);
+}
+
+.scrap {
+  display: grid;
+  place-items: center;
+  width: var(--size-40);
+  color: color-mix(
+    in srgb,
+    var(--color-gray-900) calc(var(--feed-progress) * 100%),
+    var(--color-white)
+  );
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+// RN tab bar: left-aligned labels, a 2px indicator 10px wider than the label
+// on each side, white-on-hero colours turning dark over the feed.
+.header .tabs {
+  gap: var(--spacing-4);
+  padding-inline: var(--spacing-14);
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--color-gray-200) calc(var(--feed-progress) * 100%),
+    var(--color-white-07)
+  );
+
+  [role="tab"] {
+    padding-block: 0;
+    padding-inline: var(--spacing-10);
+    color: color-mix(
+      in srgb,
+      var(--color-gray-600) calc(var(--feed-progress) * 100%),
+      var(--color-gray-300)
+    );
+    font-weight: var(--font-weight-regular);
+  }
+
+  [role="tab"][aria-selected="true"] {
+    border-bottom-color: currentColor;
+    color: color-mix(
+      in srgb,
+      var(--color-gray-900) calc(var(--feed-progress) * 100%),
+      var(--color-white)
+    );
+    font-weight: var(--font-weight-regular);
+  }
+}
+
+// Two rest points on the document scroll: the hero (collapsed) and the feed
+// docked under the header (expanded). Proximity lets the long feed scroll
+// freely once docked.
+:global(html):has(.hero) {
+  scroll-snap-type: y proximity;
+}
+
+.hero {
+  scroll-snap-align: start;
+}
+
+.panel {
+  scroll-snap-align: start;
+  scroll-margin-top: var(--feed-header-height);
+  background: var(--color-white);
+}
+
+.filter {
+  position: sticky;
+  top: var(--feed-header-height);
+  z-index: var(--z-header);
+}
+
+// The pager is as tall as its tallest page; keep the hidden tab from adding
+// scroll length to the visible one.
+.pager {
+  align-items: flex-start;
+
+  > [inert] {
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,115 @@
+@use "@/styles/mixins" as mx;
+
+.comment {
+  // Replies are indented by their depth (runtime --depth).
+  margin-left: calc(var(--depth, 0) * var(--spacing-16));
+  padding: var(--spacing-16);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile {
+  @include mx.reset-button;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+  padding-right: var(--spacing-12);
+  text-align: left;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.nameRow {
+  display: flex;
+  gap: var(--spacing-6);
+}
+
+.name {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.authorBadge {
+  color: var(--color-primary);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.time {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+.menuButton {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  color: var(--color-gray-900);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.content {
+  margin-top: var(--spacing-12);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mention {
+  color: var(--color-gray-500);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-12);
+}
+
+.actionButton {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  height: var(--size-28);
+  padding-inline: var(--spacing-8);
+  border: 1px solid var(--color-gray-150);
+  border-radius: var(--radius-4);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.shined {
+  color: var(--color-gray-900);
+
+  .actionIcon {
+    fill: currentColor;
+  }
+}
+
+.actionIcon {
+  width: var(--size-16);
+  height: var(--size-16);
+}

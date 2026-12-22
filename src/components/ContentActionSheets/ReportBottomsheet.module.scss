@@ -1,0 +1,30 @@
+@use "@/styles/mixins" as mx;
+
+.description {
+  margin-bottom: var(--spacing-16);
+  padding-inline: var(--spacing-16);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+  text-align: center;
+}
+
+.list {
+  padding-inline: var(--spacing-16);
+
+  li {
+    border-bottom: 1px solid var(--color-gray-150);
+  }
+}
+
+.reason {
+  @include mx.reset-button;
+  width: 100%;
+  padding-block: var(--spacing-12);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+}

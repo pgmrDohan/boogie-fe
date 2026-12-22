@@ -1,0 +1,6 @@
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="4" cy="4" r="4" transform="matrix(-1 0 0 1 13 3)" stroke="currentColor" stroke-width="1.5"/>
+<path d="M2 16.9347C2 16.0743 2.54085 15.3068 3.35109 15.0175C7.00404 13.7128 10.996 13.7128 14.6489 15.0175C15.4591 15.3068 16 16.0743 16 16.9347V18.2502C16 19.4376 14.9483 20.3498 13.7728 20.1818L12.8184 20.0455C10.2856 19.6837 7.71435 19.6837 5.18162 20.0455L4.22721 20.1818C3.0517 20.3498 2 19.4376 2 18.2502V16.9347Z" stroke="currentColor" stroke-width="1.5"/>
+<path d="M16 10H22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M19 7V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

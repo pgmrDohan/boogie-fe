@@ -1,0 +1,67 @@
+@use "@/styles/mixins" as mx;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-inline: var(--spacing-20);
+}
+
+.spacer {
+  height: calc(var(--layout-safe-top) + var(--spacing-24));
+}
+
+.title {
+  margin-bottom: var(--spacing-20);
+  color: var(--color-gray-1000);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  font-weight: var(--font-weight-bold);
+}
+
+.body {
+  flex: 1;
+  padding-bottom: var(--spacing-24);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-lg);
+  white-space: pre-line;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  padding-bottom: calc(var(--spacing-16) + var(--layout-safe-bottom));
+  background: var(--theme-background);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding-block: var(--spacing-16);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+
+  input {
+    flex-shrink: 0;
+    width: var(--size-20);
+    height: var(--size-20);
+    margin: 0;
+    accent-color: var(--color-gray-1000);
+  }
+}
+
+.button {
+  @include mx.reset-button;
+  width: 100%;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-1000);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+
+  &:disabled {
+    opacity: 0.35;
+  }
+}

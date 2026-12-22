@@ -1,0 +1,109 @@
+@use "@/styles/mixins" as mx;
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding: 0 var(--spacing-20);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+.sectionTitle {
+  color: var(--color-gray-600);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+}
+
+.swatch {
+  @include mx.reset-button;
+  width: var(--size-28);
+  height: var(--size-28);
+  border-radius: var(--radius-8);
+  background: var(--swatch);
+  cursor: pointer;
+
+  &[data-white] {
+    border: 1px solid var(--color-gray-150);
+  }
+
+  &[aria-pressed="true"] {
+    border: var(--border-medium) solid var(--color-primary);
+  }
+}
+
+.emptySwatch {
+  background: var(--color-gray-150);
+  cursor: default;
+}
+
+.wheel {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  svg {
+    width: var(--size-28);
+    height: var(--size-28);
+  }
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: 0 var(--spacing-20);
+}
+
+.preview {
+  height: var(--size-120);
+  border-radius: var(--radius-12);
+  background: var(--swatch);
+}
+
+// Full hue circle drawn from one token: interpolating the long way round the
+// hue wheel from a color back to itself passes through every hue.
+.hue {
+  appearance: none;
+  width: 100%;
+  height: var(--size-28);
+  margin-top: var(--spacing-8);
+  border-radius: var(--radius-12);
+  background: linear-gradient(
+    to right in hsl longer hue,
+    var(--color-alert),
+    var(--color-alert)
+  );
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--size-24);
+    height: var(--size-24);
+    border: var(--border-medium) solid var(--color-white);
+    border-radius: var(--radius-full);
+    background: transparent;
+    box-shadow: var(--shadow-floating);
+  }
+
+  &::-moz-range-thumb {
+    width: var(--size-24);
+    height: var(--size-24);
+    border: var(--border-medium) solid var(--color-white);
+    border-radius: var(--radius-full);
+    background: transparent;
+    box-shadow: var(--shadow-floating);
+  }
+}

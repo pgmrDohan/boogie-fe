@@ -1,0 +1,73 @@
+@use "@/styles/mixins" as mx;
+
+.item {
+  @include mx.reset-button;
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-16);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-black-20);
+}
+
+.selected {
+  background: var(--color-white-40);
+}
+
+.title {
+  @include mx.line-clamp(3);
+  position: absolute;
+  right: var(--spacing-16);
+  bottom: var(--spacing-16);
+  left: var(--spacing-16);
+  color: var(--color-white);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.check {
+  position: absolute;
+  top: var(--spacing-8);
+  right: var(--spacing-8);
+  display: flex;
+  color: var(--color-gray-300);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-6);
+  padding-inline: var(--spacing-4);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-weight: var(--font-weight-regular);
+}
+
+.starIcon {
+  width: var(--size-12);
+  height: var(--size-12);
+}

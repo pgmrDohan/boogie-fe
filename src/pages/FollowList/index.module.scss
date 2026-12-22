@@ -1,0 +1,54 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: var(--layout-safe-bottom);
+  background: var(--color-white);
+}
+
+.headerButton {
+  display: grid;
+  place-items: center;
+  color: var(--color-gray-900);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+// Stays under the sticky header while the list scrolls.
+.tabs {
+  position: sticky;
+  top: calc(var(--layout-header-height) + var(--layout-safe-top));
+  z-index: var(--z-header);
+  padding-inline: var(--spacing-16);
+  background: var(--color-white);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding-top: var(--spacing-60);
+  text-align: center;
+}
+
+.emptyImage {
+  width: var(--size-50);
+  height: auto;
+  margin-bottom: var(--spacing-12);
+}
+
+.emptyTitle {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+.emptyDescription {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}

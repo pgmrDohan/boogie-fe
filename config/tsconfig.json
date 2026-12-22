@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "rootDir": "../",
+    "rootDirs": ["../", "../.react-router/types"],
+    "paths": {"@/*": ["../src/*"]},
+    "target": "ESNext",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "types": ["vite/client"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["../src", "../.react-router/types/**/*"]
+}

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 98 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="49" cy="49" r="48.5" transform="rotate(180 49 49)" fill="url(#post-daily-solid-paint0_linear_52_16)" stroke="#E3E4E6"/>
+<mask id="post-daily-solid-mask0_52_16" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="1" width="96" height="96">
+<circle cx="49" cy="49" r="48" transform="rotate(180 49 49)" fill="url(#post-daily-solid-paint1_linear_52_16)"/>
+</mask>
+<g mask="url(#post-daily-solid-mask0_52_16)">
+<path d="M66.8313 38.0982C76.8318 35.7747 83.1136 45.1459 85.0044 50.1219L64.4962 68.4007L49.0002 71.9256L22.445 58.6028C18.769 55.5946 12.9498 47.4134 19.0811 38.7543C25.2124 30.0951 34.9164 33.2094 39.002 35.8489C39.4012 32.8726 42.4213 26.8965 51.3081 26.8027C60.195 26.7089 65.3597 34.294 66.8313 38.0982Z" fill="url(#post-daily-solid-paint2_linear_52_16)"/>
+<path d="M18.1385 34.4482C7.75479 29.7461 0.750706 36.4074 -1.45338 40.3257L-5.3699 79.0196L10.7934 99.8359L29.8954 97.1421L42.875 84.4074C42.875 77.9584 42.3362 63.4931 40.1811 57.2237C38.026 50.9543 29.3228 51.5094 25.2405 52.5706C27.1997 48.489 28.5221 39.1502 18.1385 34.4482Z" fill="url(#post-daily-solid-paint3_linear_52_16)"/>
+<path d="M78.0495 53.4594C89.5972 43.6109 103.437 52.1007 108.913 57.5766L93.4492 96.0848L75.5099 111.243L32.9936 110.981C26.4003 109.368 13.884 102.18 16.5647 86.3392C19.2455 70.4979 33.7154 68.2166 40.6153 69.0561C39.3229 64.7556 39.603 54.6343 51.0632 48.5534C62.5234 42.4725 73.8291 49.2903 78.0495 53.4594Z" fill="url(#post-daily-solid-paint4_linear_52_16)"/>
+</g>
+<defs>
+<linearGradient id="post-daily-solid-paint0_linear_52_16" x1="49" y1="48.5" x2="49" y2="97" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ECECEC"/>
+<stop offset="1" stop-color="#ECECEC"/>
+</linearGradient>
+<linearGradient id="post-daily-solid-paint1_linear_52_16" x1="49" y1="1" x2="49" y2="97" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC851"/>
+<stop offset="1" stop-color="#FFEBBF"/>
+</linearGradient>
+<linearGradient id="post-daily-solid-paint2_linear_52_16" x1="46.6706" y1="55.8585" x2="47.2471" y2="25.8867" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F1F1F1"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="post-daily-solid-paint3_linear_52_16" x1="36.2628" y1="88.0808" x2="18.7525" y2="32.8309" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F0EEEE"/>
+<stop offset="0.682692" stop-color="white"/>
+</linearGradient>
+<linearGradient id="post-daily-solid-paint4_linear_52_16" x1="54.9189" y1="114.967" x2="67.7176" y2="44.5647" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

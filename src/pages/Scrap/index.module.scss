@@ -1,0 +1,312 @@
+@use "@/styles/mixins" as mx;
+
+$action-bar-height: calc(
+  var(--size-44) + var(--spacing-16) * 2 + var(--layout-safe-bottom)
+);
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-white);
+}
+
+// Keeps the last row clear of the fixed action bar.
+.editing {
+  padding-bottom: $action-bar-height;
+}
+
+.editButton {
+  @include mx.reset-button;
+  color: var(--color-gray-800);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.active {
+  color: var(--color-primary);
+}
+
+.tabs {
+  padding-inline: var(--spacing-16);
+}
+
+// 전체 글
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.emptyImage {
+  width: var(--size-50);
+  height: auto;
+  margin-bottom: var(--spacing-16);
+}
+
+.emptyTitle {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+.emptyDescription {
+  margin-top: var(--spacing-4);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.emptyButton {
+  margin-top: var(--spacing-16);
+  padding: var(--spacing-10) var(--spacing-16);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-12);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.postGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-20) var(--spacing-16);
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-20);
+}
+
+// 스크랩북
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-16) var(--spacing-16) 0;
+}
+
+.toolbarButton {
+  @include mx.reset-button;
+  display: flex;
+  color: var(--color-gray-900);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.scrapbookGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-16);
+  padding: var(--spacing-16);
+}
+
+.scrapbook {
+  display: flex;
+  flex-direction: column;
+}
+
+.scrapbookCover {
+  border-radius: var(--radius-16);
+}
+
+.scrapbookName,
+.scrapbookCount {
+  padding-inline: var(--spacing-4);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.scrapbookName {
+  padding-top: var(--spacing-8);
+  color: var(--color-gray-900);
+  font-weight: var(--font-weight-semibold);
+}
+
+.scrapbookCount {
+  padding-bottom: var(--spacing-8);
+  color: var(--color-gray-400);
+}
+
+// 편집 모드 하단 액션바
+.actionBar {
+  @include mx.fixed-column;
+  bottom: 0;
+  z-index: var(--z-floating);
+  display: flex;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16) var(--spacing-16)
+    calc(var(--spacing-16) + var(--layout-safe-bottom));
+  border-top: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+}
+
+.actionButton {
+  @include mx.reset-button;
+  flex: 1;
+  height: var(--size-44);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-8);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+
+  &:disabled {
+    color: var(--color-gray-400);
+  }
+}
+
+// 스크랩북 추가 시트
+.addForm {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-8) var(--spacing-16) 0;
+}
+
+.nameField {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12);
+}
+
+.nameInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-gray-800);
+  font: inherit;
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  letter-spacing: var(--letter-spacing-h5);
+
+  &::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.clearButton {
+  @include mx.reset-button;
+  display: flex;
+  color: var(--color-gray-200);
+
+  svg {
+    width: var(--size-20);
+    height: var(--size-20);
+  }
+}
+
+.nameCount {
+  margin-top: var(--spacing-8);
+  padding-inline: var(--spacing-8);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-caption);
+  text-align: right;
+}
+
+.submitButton {
+  @include mx.reset-button;
+  margin-top: var(--spacing-16);
+  padding-block: var(--spacing-12);
+  border-radius: var(--radius-12);
+  background: var(--color-gray-900);
+  color: var(--color-white);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+
+  &:disabled {
+    background: var(--color-gray-150);
+    color: var(--color-gray-600);
+  }
+}
+
+// 스크랩북 이동 시트
+.pickerSheet h2 {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  color: var(--color-gray-1000);
+  text-align: center;
+}
+
+.pickerClose {
+  @include mx.reset-button;
+  position: absolute;
+  top: var(--spacing-24);
+  right: var(--spacing-16);
+  display: flex;
+  color: var(--color-gray-900);
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+.picker {
+  padding: var(--spacing-4) var(--spacing-16) 0;
+}
+
+.addListButton {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.addListIcon {
+  width: var(--size-12);
+  height: var(--size-12);
+}
+
+.pickerList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  margin-top: var(--spacing-16);
+}
+
+.pickerItem {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  width: 100%;
+  text-align: left;
+}
+
+.pickerThumbnail {
+  flex-shrink: 0;
+  width: var(--size-56);
+  height: var(--size-56);
+  border-radius: var(--radius-8);
+}
+
+.pickerName {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.pickerCount {
+  color: var(--color-gray-400);
+  font-weight: var(--font-weight-regular);
+}

@@ -1,0 +1,12 @@
+export {default as ImageOnboarding01} from "./image-onboarding-01.webp";
+export {default as ImageOnboarding02} from "./image-onboarding-02.webp";
+export {default as ImageOnboarding03} from "./image-onboarding-03.webp";
+export {default as ImageOnboarding04} from "./image-onboarding-04.webp";
+export {default as ImageOnboarding05} from "./image-onboarding-05.webp";
+export {default as ImageOnboarding06} from "./image-onboarding-06.webp";
+export {default as ImageQuoteMark} from "./image-quote-mark.webp";
+export {default as ImageReportShadow} from "./image-report-shadow.webp";
+export {default as ImageSearchEmpty} from "./image-search-empty.webp";
+export {default as ImageSignInLogo} from "./image-sign-in-logo.webp";
+export {default as ImageTodayInspirationBox} from "./today-inspiration-box.webp";
+export {default as ImageWritingMaterialBox} from "./writing-material-box.webp";

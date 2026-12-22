@@ -1,0 +1,86 @@
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, var(--layout-max-width));
+  max-width: none;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-20) var(--radius-20) 0 0;
+  padding: 0 0 calc(var(--spacing-16) + var(--layout-safe-bottom));
+  background: var(--color-white);
+  color: var(--color-gray-900);
+  box-shadow: var(--shadow-sheet);
+  translate: 0 100%;
+  transition:
+    translate var(--motion-slow) var(--motion-ease),
+    overlay var(--motion-slow) allow-discrete,
+    display var(--motion-slow) allow-discrete;
+
+  &[open] {
+    translate: 0 var(--sheet-drag, 0);
+
+    @starting-style {
+      translate: 0 100%;
+    }
+  }
+
+  &::backdrop {
+    background: transparent;
+    transition:
+      background var(--motion-slow),
+      overlay var(--motion-slow) allow-discrete,
+      display var(--motion-slow) allow-discrete;
+  }
+
+  &[open]::backdrop {
+    background: var(--theme-dim);
+
+    @starting-style {
+      background: transparent;
+    }
+  }
+}
+
+// While the handle is dragged the sheet follows the pointer directly.
+.sheet[data-dragging] {
+  transition: none;
+}
+
+.dark {
+  background: var(--color-gray-1000);
+  color: var(--color-gray-100);
+}
+
+// The drag area: the full width above the content, kept at the top while the
+// sheet scrolls. touch-action stops the browser from scrolling on drag.
+.grabber {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--spacing-10) 0 var(--spacing-12);
+  background: inherit;
+  touch-action: none;
+  cursor: grab;
+
+  .sheet[data-dragging] & {
+    cursor: grabbing;
+  }
+}
+
+.handle {
+  width: var(--size-36);
+  height: var(--border-thick);
+  margin-inline: auto;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-300);
+}
+
+.title {
+  padding: 0 var(--spacing-20) var(--spacing-12);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+}

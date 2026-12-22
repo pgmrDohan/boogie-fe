@@ -1,0 +1,22 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--color-gray-600);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-medium);
+}
+
+.title {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-h2);
+  white-space: pre-line;
+}

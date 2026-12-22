@@ -1,0 +1,29 @@
+.count {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--shine-icon-color, currentColor);
+}
+
+.card {
+  --shine-icon-color: var(--color-gray-600);
+  gap: var(--spacing-4);
+
+  .icon {
+    width: var(--size-16);
+    height: var(--size-16);
+  }
+}
+
+.meta {
+  gap: var(--spacing-2);
+
+  .icon {
+    width: var(--size-18);
+    height: var(--size-18);
+  }
+}

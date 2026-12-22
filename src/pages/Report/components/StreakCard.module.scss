@@ -1,0 +1,188 @@
+@use "@/styles/mixins" as mx;
+
+.card {
+  margin-inline: var(--spacing-16);
+  padding-top: var(--spacing-20);
+  border-radius: var(--radius-16);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card-warm);
+}
+
+.title {
+  margin-inline: var(--spacing-16);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.section {
+  padding: var(--spacing-20) var(--spacing-16);
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-20);
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.arrow {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  color: var(--color-gray-400);
+
+  svg {
+    width: var(--size-20);
+    height: var(--size-20);
+  }
+}
+
+.periodLabel {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.viewToggle {
+  @include mx.reset-button;
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: var(--spacing-8);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.dayLabel,
+.dayNumber {
+  color: var(--color-gray-400);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.today {
+  .dayLabel,
+  .dayNumber {
+    color: var(--color-gray-900);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: var(--size-30);
+  height: var(--size-30);
+  margin: var(--spacing-4);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+}
+
+.checked {
+  background: var(--color-primary-100);
+  color: var(--color-primary);
+}
+
+.checkIcon {
+  width: var(--size-20);
+}
+
+.sectionLabel {
+  margin-bottom: var(--spacing-8);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.sectionValue {
+  margin-bottom: var(--spacing-20);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.graph {
+  display: flex;
+  justify-content: space-between;
+}
+
+.graphColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-20);
+}
+
+.barTrack {
+  display: flex;
+  align-items: flex-end;
+  height: var(--size-56);
+}
+
+.bar {
+  width: var(--size-40);
+  height: var(--bar-height);
+  border-radius: var(--radius-8);
+  background: var(--color-gray-150);
+}
+
+.barMax {
+  background: linear-gradient(
+    to bottom,
+    var(--color-primary-900),
+    var(--color-primary-800)
+  );
+}
+
+.barLabel {
+  width: var(--size-40);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-micro);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-body-sm);
+  text-align: center;
+}
+
+.goalTrack {
+  height: var(--spacing-8);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+  overflow: hidden;
+}
+
+.goalFill {
+  width: var(--goal);
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to right,
+    var(--color-primary-800),
+    var(--color-primary-900)
+  );
+}

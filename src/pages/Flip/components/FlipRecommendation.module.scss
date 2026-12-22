@@ -1,0 +1,192 @@
+@use "@/styles/mixins" as mx;
+
+// Always a page of its own: it starts a new column of the card's multi-column
+// pager and fills it (100cqh = the pager's column height).
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  block-size: 100cqh;
+  padding-bottom: var(--spacing-6);
+  overflow: hidden;
+  break-before: column;
+  break-inside: avoid;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-20);
+}
+
+.titleWrapper {
+  position: relative;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  color: var(--color-gray-100);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  letter-spacing: var(--letter-spacing-h3);
+  font-weight: var(--font-weight-medium);
+  white-space: pre-line;
+}
+
+// RN: 29 × 41 at (118, 35), opacity 0.55.
+.quoteMark {
+  position: absolute;
+  top: var(--size-36);
+  left: var(--size-120);
+  width: var(--size-28);
+  height: var(--size-40);
+  object-fit: contain;
+  opacity: 0.55;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.profileButton {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-16);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-20);
+}
+
+.catalogRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  color: var(--color-gray-200);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+}
+
+.catalogName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.post {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  height: var(--size-88);
+  padding-left: var(--spacing-16);
+  overflow: hidden;
+  border-radius: var(--radius-8);
+  background: var(--color-white-15);
+}
+
+.postText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-width: 0;
+  padding-block: var(--spacing-12);
+}
+
+.postTitle {
+  overflow: hidden;
+  color: var(--color-gray-100);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.postMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-white-50);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+// RN: the icon takes the meta row's white 50%.
+.shine {
+  --shine-icon-color: currentColor;
+}
+
+// RN: 72 × 88; no cover falls back to a neutral block.
+.postImage {
+  --cover-fallback: var(--color-gray-800);
+  flex-shrink: 0;
+  align-self: stretch;
+  width: var(--size-72);
+}
+
+// RN: marginTop 45.
+.feedback {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--spacing-12);
+  margin-top: var(--spacing-48);
+  text-align: left;
+}
+
+// RN: 64 × 32, accent #FFE791.
+.feedbackIllustration {
+  flex-shrink: 0;
+  width: var(--size-64);
+  height: var(--size-32);
+  color: var(--color-primary-800);
+}
+
+.feedbackText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+// RN: rgba(229, 225, 222, 0.8).
+.feedbackCaption {
+  color: var(--color-white-70);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+.feedbackTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+  color: var(--color-gray-200);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-medium);
+}

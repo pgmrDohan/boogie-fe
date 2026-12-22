@@ -1,0 +1,27 @@
+@use "@/styles/mixins" as mx;
+
+.list {
+  @include mx.hide-scrollbar;
+  display: flex;
+  gap: var(--spacing-16);
+  padding-inline: var(--spacing-16);
+  overflow-x: auto;
+  scroll-padding-inline: var(--spacing-16);
+  scroll-snap-type: x mandatory;
+  list-style: none;
+}
+
+.item {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+// RN: 150 wide.
+.card {
+  width: calc(var(--size-120) + var(--size-30));
+}
+
+.sentinel {
+  flex-shrink: 0;
+  width: 1px;
+}

@@ -1,0 +1,57 @@
+import {IconLocation, IconMail} from "@/assets/icons";
+import {TextCover} from "@/components";
+
+import type {AttachedContent, AttachedPlace} from "@/api/external";
+
+import styles from "./ViewerAttachments.module.scss";
+
+type ViewerAttachmentsProps = {
+  // Title of the text this one answers ("여운 글").
+  fromTitle?: string;
+  place?: AttachedPlace | null;
+  content?: AttachedContent | null;
+};
+
+// What the text is attached to, shown above the article.
+export const ViewerAttachments = ({
+  fromTitle,
+  place,
+  content,
+}: ViewerAttachmentsProps) => {
+  if (!fromTitle && !place && !content) return null;
+
+  return (
+    <div className={styles.attachments}>
+      {fromTitle && (
+        <p className={styles.from}>
+          <span className={styles.fromBadge}>
+            <IconMail className={styles.mailIcon} aria-hidden />
+            From
+          </span>
+          <span className={styles.fromTitle}>{fromTitle}</span>
+        </p>
+      )}
+      {place && (
+        <p className={styles.place}>
+          <IconLocation className={styles.placeIcon} aria-hidden />
+          <span className={styles.placeName}>{place.name}</span>
+        </p>
+      )}
+      {content && (
+        <div className={styles.content}>
+          <TextCover image={content.image} className={styles.thumbnail} />
+          <div className={styles.contentInfo}>
+            <p className={styles.contentTitle}>{content.title}</p>
+            <p className={styles.contentMeta}>
+              {[content.type, content.author, content.year]
+                .filter(Boolean)
+                .map((part) => (
+                  <span key={part}>{part}</span>
+                ))}
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

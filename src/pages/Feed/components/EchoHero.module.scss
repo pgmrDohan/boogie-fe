@@ -1,0 +1,138 @@
+@use "@/styles/mixins" as mx;
+
+.hero {
+  position: relative;
+  height: var(--feed-hero-height);
+  background: var(--color-gray-100);
+  color: var(--color-white);
+}
+
+.carousel {
+  height: 100%;
+}
+
+// RN: cover at 40% opacity on GRAY_100, then rgba(0, 0, 0, 0.65). The white
+// wash stands in for the 40% opacity.
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding-bottom: calc(
+    var(--spacing-24) + var(--spacing-6) + var(--spacing-24)
+  );
+  background:
+    linear-gradient(var(--color-black-65), var(--color-black-65)),
+    linear-gradient(var(--color-white-60), var(--color-white-60)),
+    var(--echo-image, none) center / cover no-repeat,
+    var(--color-gray-100);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding: var(--spacing-20);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  min-width: 0;
+  padding-bottom: var(--spacing-8);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--color-white-25);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  letter-spacing: var(--letter-spacing-caption-sm);
+}
+
+.flame {
+  height: var(--size-12);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  align-self: stretch;
+}
+
+.title {
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+.description {
+  @include mx.line-clamp(2);
+  color: var(--color-white-70);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-white-70);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+.avatar {
+  width: var(--size-24);
+  height: var(--size-24);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+}
+
+// Neutral block when the text has no cover.
+.thumbnail {
+  --cover-fallback: var(--color-white-25);
+  flex-shrink: 0;
+  width: var(--size-120);
+  height: var(--size-160);
+  border-radius: var(--radius-12);
+}
+
+.dots {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--spacing-24);
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-6);
+}
+
+// RN: 5px dots.
+.dot {
+  @include mx.reset-button;
+  width: var(--spacing-6);
+  height: var(--spacing-6);
+  border-radius: var(--radius-full);
+  background: var(--color-inactive-dot);
+
+  &[aria-current="true"] {
+    background: var(--color-gray-100);
+  }
+}
+
+.status {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--color-black-30);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}

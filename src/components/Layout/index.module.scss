@@ -1,0 +1,8 @@
+.app {
+  position: relative;
+  max-width: var(--layout-max-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--theme-background);
+  isolation: isolate;
+}

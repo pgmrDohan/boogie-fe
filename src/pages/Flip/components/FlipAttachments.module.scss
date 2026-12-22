@@ -1,0 +1,113 @@
+.attachments {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+  margin-bottom: var(--spacing-24);
+  break-inside: avoid;
+}
+
+.ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.from {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  max-width: 100%;
+  color: var(--color-gray-500);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.fromBadge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6) var(--spacing-8);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-100);
+  color: var(--color-primary-900);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+}
+
+// RN: 17 × 11.
+.mailIcon {
+  width: var(--size-18);
+  height: var(--size-12);
+  fill: currentColor;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  max-width: 100%;
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--color-white-15);
+  color: var(--color-gray-100);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.placeIcon {
+  flex-shrink: 0;
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+// RN: thumbnail 68 wide, card at least 68 tall.
+.content {
+  display: flex;
+  align-self: stretch;
+  min-height: var(--size-72);
+  overflow: hidden;
+  border-radius: var(--radius-8);
+  background: var(--color-white-15);
+}
+
+.thumbnail {
+  --cover-fallback: var(--color-gray-150);
+  flex-shrink: 0;
+  width: var(--size-72);
+}
+
+.contentInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-4);
+  min-width: 0;
+  padding: var(--spacing-10) var(--spacing-12);
+}
+
+.contentTitle {
+  color: var(--color-gray-100);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.contentMeta {
+  display: flex;
+  align-items: center;
+  color: var(--color-white-60);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+
+  span + span {
+    margin-left: var(--spacing-6);
+    padding-left: var(--spacing-6);
+    border-left: 1px solid var(--color-white-20);
+  }
+}

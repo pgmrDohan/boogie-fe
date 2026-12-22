@@ -1,0 +1,187 @@
+@use "@/styles/mixins" as mx;
+
+// Sort + view mode bar
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-12) var(--spacing-16) var(--spacing-6);
+}
+
+.sortButton {
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4) var(--spacing-10);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-full);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-lg);
+}
+
+.chevron {
+  width: var(--size-18);
+  height: var(--size-18);
+}
+
+.viewToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.viewButton {
+  @include mx.reset-button;
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-4);
+  color: var(--color-gray-200);
+
+  &[aria-pressed="true"] {
+    color: var(--color-gray-900);
+  }
+
+  svg {
+    width: var(--size-24);
+    height: var(--size-24);
+  }
+}
+
+// Grid view
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-20) var(--spacing-16);
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-20);
+}
+
+.gridItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  color: inherit;
+  text-decoration: none;
+}
+
+.gridCard {
+  --cover-fallback: var(--color-gray-150);
+  aspect-ratio: 150 / 196;
+  border-radius: var(--radius-8);
+}
+
+.gridFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--spacing-4);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+// List view
+
+.listItem {
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.listLink {
+  display: flex;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  color: inherit;
+  text-decoration: none;
+}
+
+.listText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.listTitle {
+  @include mx.line-clamp(2);
+  margin-bottom: var(--spacing-8);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  letter-spacing: var(--letter-spacing-body-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.listSubtitle {
+  @include mx.line-clamp(2);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.listMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+  color: var(--color-slate);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+.listMetaItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.metaIcon {
+  width: var(--size-12);
+  height: var(--size-12);
+}
+
+.listThumbnail {
+  --cover-fallback: var(--color-gray-300);
+  flex-shrink: 0;
+  width: var(--size-72);
+  height: var(--size-96);
+  border-radius: var(--radius-8);
+}
+
+// Sort sheet
+
+.sortOptions {
+  padding-inline: var(--spacing-24);
+
+  li + li {
+    border-top: 1px solid var(--color-gray-150);
+  }
+}
+
+.sortOption {
+  text-align: start;
+  @include mx.reset-button;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-block: var(--spacing-16);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+
+  &[aria-pressed="true"] {
+    color: var(--color-primary);
+  }
+}
+
+.check {
+  width: var(--size-20);
+  height: var(--size-20);
+}

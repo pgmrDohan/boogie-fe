@@ -1,0 +1,53 @@
+// Mixins only; emits no CSS. Modules may @use this file.
+
+// A fixed element that stays inside the centered mobile column.
+@mixin fixed-column {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  width: min(100%, var(--layout-max-width));
+}
+
+// Hides scrollbars while keeping the element scrollable.
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@mixin reset-button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+// Full-width primary call-to-action; grey while disabled.
+@mixin primary-button {
+  @include reset-button;
+  width: 100%;
+  padding-block: var(--spacing-12);
+  border-radius: var(--radius-12);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+
+  &:disabled {
+    background: var(--color-gray-150);
+    color: var(--color-gray-600);
+  }
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+}

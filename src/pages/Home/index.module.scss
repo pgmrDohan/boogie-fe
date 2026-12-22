@@ -1,0 +1,35 @@
+.page {
+  min-height: 100dvh;
+  padding-bottom: calc(
+    var(--layout-tab-bar-height) + var(--layout-safe-bottom)
+  );
+  background: var(--color-gray-100);
+}
+
+.logo {
+  display: flex;
+
+  svg {
+    height: var(--size-24);
+    width: auto;
+  }
+}
+
+// The tab labels stay under the header while the page scrolls.
+.tabs {
+  position: sticky;
+  top: calc(var(--layout-header-height) + var(--layout-safe-top));
+  z-index: var(--z-header);
+  background: var(--color-white);
+}
+
+// Each tab keeps its own height, so the short Report tab does not inherit the
+// long ForMe scroll. The hidden page is clipped to one screen while swiping.
+.pager {
+  align-items: flex-start;
+
+  > [aria-hidden="true"] {
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+}

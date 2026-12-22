@@ -1,0 +1,101 @@
+@use "@/styles/mixins" as mx;
+
+.link {
+  display: block;
+}
+
+// Long-press removes the text, so keep iOS from showing its link preview.
+.holdable {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+// Grid
+.gridCard {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-12);
+}
+
+.gridFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-6);
+  padding-inline: var(--spacing-4);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.gridStars {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-weight: var(--font-weight-regular);
+}
+
+.starIcon,
+.commentIcon {
+  width: var(--size-12);
+  height: var(--size-12);
+}
+
+// List
+.listItem {
+  display: flex;
+  gap: var(--spacing-8);
+  padding: var(--spacing-16);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.listText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.listTitle {
+  @include mx.line-clamp(2);
+  margin-bottom: var(--spacing-8);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  letter-spacing: var(--letter-spacing-body-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.listSubtitle {
+  @include mx.line-clamp(2);
+  color: var(--color-gray-600);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.listMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+  color: var(--color-slate);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+}
+
+.listMetaItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.listThumbnail {
+  --cover-fallback: var(--color-gray-300);
+  flex-shrink: 0;
+  width: var(--size-72);
+  height: var(--size-96);
+  border-radius: var(--radius-8);
+}

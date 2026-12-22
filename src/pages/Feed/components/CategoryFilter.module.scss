@@ -1,0 +1,47 @@
+@use "@/styles/mixins" as mx;
+
+.filter {
+  padding-block: var(--spacing-16);
+  background: var(--color-white);
+}
+
+.list {
+  @include mx.hide-scrollbar;
+  display: flex;
+  gap: var(--spacing-8);
+  padding-inline: var(--spacing-16);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.chip {
+  @include mx.reset-button;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-20);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  letter-spacing: var(--letter-spacing-body-sm);
+  white-space: nowrap;
+
+  &[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary-100);
+    color: var(--color-primary);
+
+    .icon {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.icon {
+  width: var(--size-16);
+  height: var(--size-16);
+  color: var(--color-gray-500);
+}

@@ -1,0 +1,19 @@
+.body {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding-block: var(--spacing-24);
+}
+
+.time {
+  width: 100%;
+  padding: var(--spacing-16);
+  border-radius: var(--radius-12);
+  background: var(--color-gray-100);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

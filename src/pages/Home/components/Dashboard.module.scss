@@ -1,0 +1,217 @@
+@use "@/styles/mixins" as mx;
+
+.dashboard {
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card-soft);
+}
+
+.streak {
+  padding: var(--spacing-16);
+  border-bottom: 1px solid var(--color-gray-150);
+}
+
+.streakHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-20);
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.arrow {
+  @include mx.reset-button;
+  display: grid;
+  color: var(--color-gray-400);
+
+  svg {
+    width: var(--size-20);
+    height: var(--size-20);
+  }
+}
+
+.viewToggle {
+  @include mx.reset-button;
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+  color: var(--color-gray-900);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-gray-400);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.weekday {
+  min-height: var(--line-height-caption-sm);
+}
+
+.today {
+  color: var(--color-gray-900);
+  font-weight: var(--font-weight-semibold);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: var(--size-30);
+  height: var(--size-30);
+  margin: var(--spacing-4);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+
+  svg {
+    width: var(--size-14);
+    color: var(--color-primary);
+  }
+}
+
+.checked {
+  background: var(--color-primary-100);
+}
+
+.graphs {
+  display: flex;
+  align-items: center;
+}
+
+.graph {
+  @include mx.reset-button;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-self: flex-start;
+  padding: var(--spacing-16);
+  text-align: left;
+}
+
+.graphLabel {
+  margin-bottom: var(--spacing-4);
+  color: var(--color-gray-500);
+  font-size: var(--font-size-caption-sm);
+  line-height: var(--line-height-caption-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.graphValue {
+  color: var(--color-gray-900);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-4);
+  height: var(--size-56);
+  margin-top: var(--spacing-6);
+}
+
+// Gray track with a gradient fill rising from the bottom.
+.bar {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  border-radius: var(--radius-4);
+  background: var(--color-gray-150);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--height);
+    border-radius: inherit;
+    background: linear-gradient(
+      var(--color-primary-900),
+      var(--color-primary-800),
+      var(--color-primary-100)
+    );
+  }
+}
+
+.divider {
+  width: 1px;
+  height: var(--size-96);
+  background: var(--color-gray-150);
+}
+
+// "조금만 더!" bubble with a tail pointing at the bar.
+.cheer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-20);
+  padding: var(--spacing-4) var(--spacing-6) var(--spacing-4) var(--spacing-10);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+  color: var(--color-gray-800);
+  font-size: var(--font-size-tiny);
+  line-height: var(--line-height-tiny);
+  letter-spacing: var(--letter-spacing-tiny);
+  font-weight: var(--font-weight-medium);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    border-top: var(--spacing-8) solid var(--color-gray-150);
+    border-inline: var(--spacing-6) solid transparent;
+  }
+}
+
+.fire {
+  width: var(--size-16);
+  height: var(--size-16);
+}
+
+.progress {
+  width: 100%;
+  height: var(--spacing-6);
+  margin-top: var(--spacing-12);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-150);
+
+  &::before {
+    content: "";
+    display: block;
+    width: var(--progress);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+      to right,
+      var(--color-primary-800),
+      var(--color-primary-900)
+    );
+  }
+}

@@ -1,0 +1,17 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  position: relative;
+  touch-action: manipulation;
+  transform: var(--drag-transform);
+  transition: var(--drag-transition);
+  background: var(--theme-background);
+}
+
+.dragging {
+  z-index: var(--z-floating);
+  box-shadow: var(--shadow-floating);
+}

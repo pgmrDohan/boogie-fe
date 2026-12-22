@@ -1,0 +1,73 @@
+// Single source of article typography for the viewer, Flip and the editor.
+.article {
+  color: var(--color-gray-900);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  letter-spacing: var(--letter-spacing-body-lg);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+
+  p,
+  h3 {
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-body-lg);
+    line-height: var(--line-height-body-lg);
+    min-height: var(--line-height-body-lg);
+  }
+
+  h1 {
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-h1);
+    letter-spacing: var(--letter-spacing-h1);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  h2 {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+    letter-spacing: var(--letter-spacing-h3);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  strong,
+  b {
+    font-weight: var(--font-weight-bold);
+  }
+
+  em,
+  i {
+    font-style: italic;
+  }
+
+  // Typeface marks from the editor's 서체 panel.
+  [data-font="myeongjo"] {
+    font-family: var(--font-family-myeongjo);
+  }
+
+  [data-font="handwriting"] {
+    font-family: var(--font-family-handwriting);
+  }
+
+  blockquote {
+    border-left: var(--border-thick) solid currentColor;
+    margin-block: var(--spacing-24);
+    padding-left: var(--spacing-16);
+  }
+
+  img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    margin-block: var(--spacing-20);
+  }
+}
+
+.dark {
+  color: var(--color-gray-200);
+
+  h1,
+  h2 {
+    color: var(--color-white);
+  }
+}
