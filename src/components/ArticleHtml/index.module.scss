@@ -3,7 +3,7 @@
   color: var(--color-gray-900);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-body-lg);
-  line-height: var(--line-height-body-lg);
+  line-height: calc(var(--line-height-body-lg) * 2.5);
   letter-spacing: var(--letter-spacing-body-lg);
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -12,8 +12,8 @@
   h3 {
     font-weight: var(--font-weight-regular);
     font-size: var(--font-size-body-lg);
-    line-height: var(--line-height-body-lg);
-    min-height: var(--line-height-body-lg);
+    line-height: calc(var(--line-height-body-lg) * 2.5);
+    min-height: calc(var(--line-height-body-lg) * 2.5);
   }
 
   h1 {
@@ -41,11 +41,11 @@
   }
 
   // Typeface marks from the editor's 서체 panel.
-  [data-font="myeongjo"] {
+  [data-font='myeongjo'] {
     font-family: var(--font-family-myeongjo);
   }
 
-  [data-font="handwriting"] {
+  [data-font='handwriting'] {
     font-family: var(--font-family-handwriting);
   }
 
